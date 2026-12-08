@@ -52,6 +52,18 @@
       .mini-track { height:7px; overflow:hidden; border-radius:99px; background:#d8e7ed; }
       .mini-track i { display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--blue),var(--sky)); transition:width 350ms var(--ease); }
       .view { display:none; }.view.visible { display:block; animation:enter 220ms var(--ease); }
+      .entry-gate { max-width:820px; margin:42px auto 0; padding:38px; border:1px solid #bbd4e3; border-top:6px solid var(--navy); border-radius:10px; background:linear-gradient(125deg,#e8f4fb 0%,#fffdf7 72%,#fff3da 100%); box-shadow:var(--shadow); text-align:center; }
+      .entry-gate h1 { margin:6px 0 0; color:var(--navy); font:700 clamp(29px,4vw,44px)/1.08 "Fraunces","Noto Sans TC",serif; letter-spacing:-.06em; }
+      .entry-gate h1 small { display:block; margin-top:7px; color:var(--blue); font:700 17px/1.4 "Noto Sans TC",sans-serif; letter-spacing:-.02em; }
+      .entry-gate-copy { max-width:580px; margin:15px auto 0; color:#536779; font-size:14px; line-height:1.75; }
+      .entry-gate-copy span { display:block; margin-top:4px; color:#68798a; font:500 13px/1.7 "Noto Sans TC",sans-serif; }
+      .entry-gate-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:25px; }
+      .entry-gate-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 17px; border-radius:5px; text-decoration:none; font-size:12px; font-weight:800; }
+      .entry-gate-actions .entry-account { background:var(--blue); color:#fff; box-shadow:0 6px 13px rgba(33,77,122,.19); }
+      .entry-gate-actions .entry-account:hover { background:var(--navy); }
+      .entry-gate-actions .entry-guest { border:1px solid #b9cbd5; background:#fff; color:#4e6678; }
+      .entry-gate-actions .entry-guest:hover { border-color:var(--sky); color:var(--blue); }
+      .entry-gate-note { margin:20px auto 0; padding-top:14px; border-top:1px solid rgba(33,77,122,.14); color:#6b7c89; font-size:11px; line-height:1.6; }
       @keyframes enter { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:none; } }
       .hero { position:relative; overflow:hidden; min-height:255px; padding:36px 39px; border:1px solid #bbd4e3; border-top:6px solid var(--navy); border-radius:10px; background:linear-gradient(115deg,#e8f4fb 0%,#fefdf7 63%,#fff3da 100%); box-shadow:var(--soft-shadow); }
       .hero:after { position:absolute; right:45px; top:27px; width:155px; height:155px; border:20px solid rgba(33,77,122,.12); border-radius:50%; content:""; }
@@ -130,7 +142,17 @@
         </aside>
 
         <main class="content">
-          <section class="view visible" id="home-view">
+          <section class="view visible" id="entry-view" aria-labelledby="entry-title">
+            <section class="entry-gate">
+              <p class="eyebrow">WELCOME · 歡迎來到英文練習</p>
+              <h1 id="entry-title">Sign in first, then practise<small>先登入，再開始練習</small></h1>
+              <p class="entry-gate-copy">Create or sign in to a private account to keep checked objective-practice progress. You may also practise without an account.<span>建立或登入私人帳戶，保存已核對的客觀題進度；你亦可以不登入直接練習。</span></p>
+              <div class="entry-gate-actions"><a class="entry-account" data-account-link data-account-return="/English-web/?entry=practice" href="/English-web/account/?returnTo=%2FEnglish-web%2F%3Fentry%3Dpractice">Sign in / register · 登入／註冊</a><a class="entry-guest" id="continue-guest" href="?guest=1">Continue as guest · 不登入直接練習</a></div>
+              <p class="entry-gate-note"><b>Private by design · 私隱優先：</b> writing and speaking drafts stay on this device and are never uploaded or automatically marked. · 寫作及口語草稿只留在本裝置，不會上載或自動評核。</p>
+            </section>
+          </section>
+
+          <section class="view" id="home-view">
             <section class="hero">
               <p class="eyebrow">PRIMARY 1–6 ENGLISH PRACTICE · 小一至小六英文練習</p>
               <h1>Read it. Write it. <em>Hear it.</em> Use it.<span class="hero-chinese">讀得懂 · 寫得出 · 聽得明 · 用得到</span></h1>

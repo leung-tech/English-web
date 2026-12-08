@@ -1081,6 +1081,11 @@ function showView(name) {
     return true;
   }
 
+  function isPracticeEntry() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('guest') === '1' || params.get('entry') === 'practice';
+  }
+
   function renderSidebar() {
     const current = scope();
     const currentZh = scopeZh[state.grade];
@@ -1618,4 +1623,6 @@ function showView(name) {
   bindEvents();
   renderHome();
   renderScopePage();
+  if (isPracticeEntry()) showView('home');
+  else showView('entry');
 })();

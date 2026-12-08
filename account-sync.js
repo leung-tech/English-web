@@ -87,6 +87,6 @@
 
   void updateConnectionNotice();
   addGuestReturn();
-  document.querySelectorAll('[data-account-link]').forEach((link) => link.addEventListener('click', (event) => { event.preventDefault(); location.assign(accountUrl()); }));
+  document.querySelectorAll('[data-account-link]').forEach((link) => link.addEventListener('click', (event) => { event.preventDefault(); location.assign(accountUrl(link.dataset.accountReturn || location.href)); }));
   window.EnglishTuitionAccount = Object.freeze({ recordObjective, rememberPrimaryGrade });
 })();
