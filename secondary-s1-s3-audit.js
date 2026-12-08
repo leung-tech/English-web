@@ -17,6 +17,7 @@ const checks = [
   { file:'s1-s2-varied-practice.js', key:'S2_VARIED_PRACTICE', min:{ grammar:6, reading:4, listening:4, writing:1 } },
   { file:'s3-varied-practice.js', key:'S3_VARIED_PRACTICE', min:{ grammar:6, reading:4, listening:4, writing:2 } },
   { file:'s3-dse-prep-extension.js', key:'S3_DSE_PREP', min:{ grammar:12, advancedWriting:2 } },
+  { file:'s3-bridge-expansion-2026.js', key:'S3_BRIDGE_EXPANSION_2026', min:{ grammar:18, reading:8, listening:6, advancedWriting:2 } },
   { file:'s1-s2-grammar-writing-extension.js', key:'S1_GRAMMAR_QUEST', min:{ games:12 } },
   { file:'s1-s2-grammar-writing-extension.js', key:'S2_GRAMMAR_QUEST', min:{ games:12 } },
   { file:'s1-s2-grammar-writing-extension.js', key:'S1_GENRE_WRITING', min:{ advancedWriting:2 } },
@@ -65,6 +66,18 @@ const report = checks.map(({ file, key, min }) => {
     s3CurrReading: count(data.s3Reading), s3CurrWriting: count(data.s3Writing)
   };
   Object.entries(min).forEach(([skill, target]) => { if (counts[skill] < target) failures.push(`${key}: ${skill} ${counts[skill]} < ${target}`); });
+  if (key === 'S3_BRIDGE_EXPANSION_2026') {
+    const grammar = data.grammar?.questions || [];
+    const reading = (data.reading?.sets || []).flatMap((set) => set.questions || []);
+    const listening = (data.listening?.scripts || []).flatMap((script) => script.questions || []);
+    const writing = data.advancedWriting || [];
+    const validQuiz = (item) => Array.isArray(item) && item[0] && item[2] && item[3] && Array.isArray(item[4]) && item[4].length === 4 && Number.isInteger(item[5]) && item[5] >= 0 && item[5] < 4 && item[6] && item[7] && item[8];
+    if (!grammar.every(validQuiz)) failures.push('S3 Bridge grammar requires bilingual prompts, four options, answers, explanations and hints');
+    const readingValid = reading.every((item) => validQuiz([item[0], '', item[1], item[2], item[3], item[4], item[5], item[6], item[7]]));
+    if (!readingValid) failures.push('S3 Bridge reading requires bilingual prompts, four options, answers, explanations and hints');
+    if (!listening.every((item) => Array.isArray(item) && item[0] && item[1] && Array.isArray(item[2]) && item[2].length === 4 && Number.isInteger(item[3]) && item[3] >= 0 && item[3] < 4 && item[4] && item[5])) failures.push('S3 Bridge listening requires bilingual prompts, four options, answers and explanations');
+    if (!writing.every((item) => item.id && item.level === 'advanced' && item.title && item.titleZh && item.prompt && item.promptZh && Array.isArray(item.sourcePack) && item.sourcePack.length >= 2 && Array.isArray(item.paragraphMap) && item.paragraphMap.length === 4 && Array.isArray(item.languageBank) && item.languageBank.length >= 4 && item.model && item.selfCheck)) failures.push('S3 Bridge writing requires source pack, four-part paragraph map, language bank, model and self-check');
+  }
   if (key === 'S1_S3_CURRICULUM_PRACTICE') {
     for (const [stage, readingBank, writingBank] of [['S1', data.s1Reading, data.s1Writing], ['S2', data.s2Reading, data.s2Writing], ['S3', data.s3Reading, data.s3Writing]]) {
       const readingQuestions = readingBank?.questions || [];

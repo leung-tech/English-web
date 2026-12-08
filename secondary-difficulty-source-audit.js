@@ -9,7 +9,7 @@ const sourceFiles = [
   's1-s3-curriculum-practice.js','s1-s3-framework-extension-2.js','s1-s3-paper3-bridge-extension.js','s1-s3-advanced-reading-writing-extension.js',
   's1-s2-varied-practice.js','s3-varied-practice.js','s3-dse-prep-extension.js','s1-s2-grammar-writing-extension.js','s3-integrated-listen-speak.js',
   's1-s3-grammar-quest-bank.js','s1-s3-bank-expansion-2026.js','s1-s3-reading-cloze-expansion-2026.js','s1-s3-grammar-specialty-2026.js',
-  's1-s3-precision-language-2026.js','s1-s3-reading-reasoning-2026.js','s1-s3-contextual-cloze-2026.js','s1-s3-question-quality-2026.js'
+  's1-s3-precision-language-2026.js','s1-s3-reading-reasoning-2026.js','s1-s3-contextual-cloze-2026.js','s1-s3-question-quality-2026.js','s3-bridge-expansion-2026.js'
 ];
 const context = { window: {} }; context.window.window = context.window; vm.createContext(context);
 for (const file of sourceFiles) vm.runInContext(fs.readFileSync(file, 'utf8'), context, { filename:file });

@@ -192,7 +192,11 @@
     { id:'s3-critical-dialogue', stage:'s3-ready', route:'listen', symbol:'D+', title:'Critical dialogue lab', zh:'批判性對話室', kind:'dialogues', source:'S3_CRITICAL_PLUS' },
     { id:'s3-critical-speaking', stage:'s3-ready', route:'listen', symbol:'S+', title:'Critical response studio', zh:'批判性回應工作坊', kind:'speaking', source:'S3_CRITICAL_PLUS' },
     { id:'s3-speaking-simulation', stage:'s3-ready', route:'listen', symbol:'SIM', title:'Speaking simulation toolkit', zh:'口語模擬與量規', kind:'simulation', source:'S3_SPEAKING_SIMULATIONS' },
-    { id:'s3-critical-writing', stage:'s3-ready', route:'write', symbol:'W+', title:'Critical writing lab', zh:'批判性寫作室', kind:'advancedWriting', source:'S3_CRITICAL_PLUS' }
+    { id:'s3-critical-writing', stage:'s3-ready', route:'write', symbol:'W+', title:'Critical writing lab', zh:'批判性寫作室', kind:'advancedWriting', source:'S3_CRITICAL_PLUS' },
+    { id:'s3-bridge-grammar', stage:'s3-ready', route:'language', symbol:'B-G', title:'Bridge grammar: precision & control', zh:'銜接文法：精準與控制', kind:'grammar', source:'S3_BRIDGE_EXPANSION_2026' },
+    { id:'s3-bridge-reading', stage:'s3-ready', route:'read', symbol:'B-R', title:'Bridge critical reading', zh:'銜接批判閱讀', kind:'reading', source:'S3_BRIDGE_EXPANSION_2026' },
+    { id:'s3-bridge-listening', stage:'s3-ready', route:'listen', symbol:'B-L', title:'Bridge listening & notes', zh:'銜接聆聽與筆記', kind:'listening', source:'S3_BRIDGE_EXPANSION_2026' },
+    { id:'s3-bridge-writing', stage:'s3-ready', route:'write', symbol:'B-W', title:'Bridge formal writing', zh:'銜接正式寫作', kind:'advancedWriting', source:'S3_BRIDGE_EXPANSION_2026' }
   ];
 
   const source = (name) => window[name] || {};
@@ -231,6 +235,16 @@
     if (module.kind === 'bridgeWriting') return (window.S1_BRIDGE_WRITING?.writing || []).map((item) => ({ ...item, type:'writing' }));
 
     const data = source(module.source);
+    if (module.source === 'S3_BRIDGE_EXPANSION_2026') {
+      if (module.kind === 'grammar') return (data.grammar?.questions || []).map((item) => ({ ...normalizeTuple(item, 'grammar'), type:'quiz' }));
+      if (module.kind === 'reading') return (data.reading?.sets || []).flatMap((set) => (set.questions || []).map((tuple) => ({
+        id: tuple[0], contextTitle: set.title, contextTitleZh: set.titleZh,
+        context: (set.texts || []).map((text) => `${text.label || ''} — ${text.title || ''}\n${text.text || ''}`).join('\n\n'),
+        prompt: tuple[1], promptZh: tuple[2], options: tuple[3], answer: tuple[4], explanation: tuple[5], explanationZh: tuple[6], hint: tuple[7], type:'quiz'
+      })));
+      if (module.kind === 'listening') return flattenListening(data.listening?.scripts || []);
+      if (module.kind === 'advancedWriting') return (data.advancedWriting || []).filter((item) => item.level === 'advanced').map((item) => ({ ...item, type:'advancedWriting' }));
+    }
     if (module.kind === 'grammar') return ((module.bank ? data[module.bank] : data.grammar)?.questions || []).map((item) => { const normalized = { ...normalizeTuple(item, 'grammar'), type:'quiz' }; return { ...normalized, dseAnalysis: module.id === 's3-varied-grammar-bank' ? data.s3FormalResponseAnalysis?.[normalized.id] : null }; });
     if (module.kind === 'vocabulary') return (data.vocabulary?.items || []).map(normalizeVocabularyItem);
     if (module.kind === 'reading') {

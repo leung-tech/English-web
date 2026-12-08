@@ -32,8 +32,8 @@ S1–S3 **需要** difficulty metadata 機制。原有題庫雖然按 S1、S2、
 |---|---:|---:|---:|
 |S1|332|332|100%|
 |S2|361|361|100%|
-|S3|262|262|100%|
-|合計|955|955|100%|
+|S3|297|297|100%|
+|合計|990|990|100%|
 
 「可識別 ID」包括資料 object 的 `id` 以及舊 tuple 格式第一欄中符合 `s1-*`、`s2-*` 或 `s3-*` 的題目 ID。沒有穩定題目 ID 的純素材、標題、選項及非題目陣列不會被誤當作題目。
 
@@ -43,12 +43,12 @@ S1–S3 **需要** difficulty metadata 機制。原有題庫雖然按 S1、S2、
 
 |學段|Core／Foundation|Developing／Intermediate|Bridge／Advanced|總數|最大與最小差距|
 |---|---:|---:|---:|---:|---:|
-|S1–S3|Core **332（34.8%）**|Developing **361（37.8%）**|Bridge **262（27.4%）**|955|99 題／10.4 個百分點|
+|S1–S3|Core **332（33.5%）**|Developing **361（36.5%）**|Bridge **297（30.0%）**|990|65 題／6.5 個百分點|
 |S4–S6|Foundation **18（33.3%）**|Intermediate **18（33.3%）**|Advanced **18（33.3%）**|54|0 題／0 個百分點|
 
 S4–S6 的 Paper 3、Paper 4 及 Oral 合資格題目是完全平均分布。S1–S3 則屬於**大致均衡但不是嚴格平均**：Developing 比 Core 多 29 題，Bridge 比 Core 少 70 題。這個差距反映目前 S1–S3 題庫的實際內容量，尤其 S3 題庫仍有部分較大型的綜合／銜接素材尚未與 S1、S2 完全同量化；不應單純複製題目來追求表面平均。
 
-現階段建議：保留真實題庫分布，新增內容時優先補充 S3 Bridge 題目，並以內容範疇、題型及答案品質先於數字平衡。CI 會持續報告最大／最小差距，當差距進一步擴大時再作內容規劃。
+本輪已新增 `s3-bridge-expansion-2026.js`，包括 18 道進階文法、8 道批判閱讀、6 道聆聽筆記選擇題及 2 個正式寫作鷹架；S3 Bridge 題目優先補強倒裝、分裂句、分詞構句、混合條件句、來源限制、證據與過度概括、核實流程及正式論證。聆聽子題亦有 6 個穩定 runtime IDs，方便 difficulty source audit。現階段仍以內容範疇、題型及答案品質先於數字平衡，CI 會持續報告差距。
 
 `node difficulty-distribution-audit.js` 會按唯一 ID 輸出兩個學段的數量、百分比及差距。
 
@@ -59,6 +59,8 @@ S4–S6 的 Paper 3、Paper 4 及 Oral 合資格題目是完全平均分布。S1
 - `secondary/secondary.js`：在共用 `itemsFor()` normalization 邊界套用 metadata，涵蓋 tuple、object 及動態 listening item。
 - `secondary/secondary.css`：顯示雙語 difficulty tag。
 - `secondary-difficulty-source-audit.js`：CI source coverage audit。
+- `s3-bridge-expansion-2026.js`：S3 Bridge 原創進階題庫及正式寫作鷹架。
+- `secondary-s1-s3-audit.js`：S3 Bridge 題型數量、雙語選項、答案、解析、提示及寫作欄位 audit。
 - `browser-smoke-test.js`：確認 S1、S2、S3 題目卡實際顯示 `Core`、`Developing` 或 `Bridge`。
 
 ## CI 驗證
@@ -67,12 +69,14 @@ S4–S6 的 Paper 3、Paper 4 及 Oral 合資格題目是完全平均分布。S1
 
 - S1–S3 題庫數量及內容 audit；
 - S1–S3 vocabulary runtime audit，136 道 vocabulary 題通過；
-- S1–S3 explicit difficulty source audit，955/955；
+- S1–S3 explicit difficulty source audit，990/990；
 - S4–S6 題庫及 48 道 difficulty data-layer audit；
 - P1–S6 scoring contract audit；
 - 全部 JavaScript syntax check；
 - `git diff --check`；
 - P1–S6 browser smoke test。
+
+本輪 CI 結果為 `CI TEST: PASSED`；瀏覽器 smoke test 仍確認 P1–S6 登入閘門、訪客流程、答題及計分，且沒有建立 Firebase 測試帳戶或上載學生寫作／口語資料。
 
 ## 限制及日後維護
 
