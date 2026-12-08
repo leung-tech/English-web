@@ -1,0 +1,48 @@
+/* Mobile usability guardrails for the public P1–S6 practice pages. */
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body { max-width: 100%; overflow-x: hidden; }
+button, a, input, select, textarea { touch-action: manipulation; }
+button, a { -webkit-tap-highlight-color: rgba(38, 91, 122, .16); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #d18a2f;
+  outline-offset: 2px;
+}
+img, video, iframe, table { max-width: 100%; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  button, .primary, .secondary, .nav-btn, .top-links a, header nav a,
+  .entry-account, .entry-guest, .stage-btn, .route-btn,
+  .stage-button, .skill-button, .module-button, .grade-btn, .hint-btn,
+  .play-audio, .exam-action, .back-btn, .text-link, .text-button {
+    min-height: 44px;
+  }
+  button, .primary, .secondary { font-size: 13px; line-height: 1.35; }
+  .primary, .secondary { padding: 9px 14px; }
+  .top-actions, .top-links, .controls, .button-group, .hero-actions, .result-actions { gap: 8px; }
+  .top-actions a, .top-links a, header nav a, .entry-account, .entry-guest {
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .zh { line-height: 1.65; }
+  p, li, label, .feedback, .context, .notice, .boundary { overflow-wrap: anywhere; }
+  .task-card, .task-board, .question-card { max-width: 100%; }
+  .task-top h2, .task-board h2, .question-card h2 { line-height: 1.2; overflow-wrap: anywhere; }
+  .option, .paper3-options label, .quiz-choice { min-height: 48px; padding: 11px 12px; font-size: 14px; line-height: 1.5; }
+  .controls > button, .button-group > button, .result-actions > button { flex: 1 1 160px; }
+  input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; }
+  textarea, input, select { font-size: 16px; } /* avoids iOS zoom and keeps drafts readable */
+  .module-button b, .module-card h3 { line-height: 1.35; }
+}
+
+@media (max-width: 380px) {
+  .site-shell, .studio-shell { padding-left: 12px; padding-right: 12px; }
+  .hero, .task-card, .task-board, .question-card { padding-left: 14px; padding-right: 14px; }
+  .stage-nav, .skill-nav, .route-list, .top-actions, .finder-controls { grid-template-columns: 1fr; }
+  .top-actions a, .top-links a, header nav a, .entry-account, .entry-guest { width: 100%; }
+  .controls > button, .button-group > button, .result-actions > button { flex-basis: 100%; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
