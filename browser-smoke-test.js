@@ -191,6 +191,9 @@ async function answerSecondaryStage(page, stage) {
   const progressModule = { 's1-extend': 's1-reading-reasoning', 's2-consolidate': 's2-reading-reasoning', 's3-ready': 's3-reading-reasoning' }[stage];
   check(await page.exists(`[data-module="${progressModule}"]`), `${stage} has no scoreable reading module`);
   await page.click(`[data-module="${progressModule}"]`);
+  check(await page.exists('.difficulty-tag'), `${stage} task did not show difficulty metadata`);
+  const difficulty = await page.text('.difficulty-tag');
+  check(/Core|Developing|Bridge/.test(difficulty), `${stage} difficulty metadata has an unexpected label: ${difficulty}`);
   const step = await page.text('.step');
   const match = step.match(/\d+\s*\/\s*(\d+)/);
   const total = match ? Number(match[1]) : 1;

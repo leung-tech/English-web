@@ -222,7 +222,7 @@
     return { ...normalized, answer, type:'vocabulary' };
   }
 
-  function itemsFor(module) {
+  function rawItemsFor(module) {
     if (!module) return [];
     if (module.kind === 'bridgeGrammar') return (window.S1_BRIDGE_GRAMMAR?.questions || []).map((item) => ({ ...item, type:'quiz' }));
     if (module.kind === 'bridgeReading') return (window.S1_BRIDGE_SKILLS?.readingCloze?.questions || []).map((item) => ({ ...item, type:'quiz' }));
@@ -256,6 +256,17 @@
     if (module.kind === 'game') return (data.games || []).filter((item) => !module.gameSet || item.set === module.gameSet).map((item) => ({ ...item, type:'game' }));
     if (module.kind === 'simulation') return (data.simulations || []).map((item) => ({ ...item, type:'simulation' }));
     return [];
+  }
+
+  const difficultyFor = (item, module) => {
+    const registry = window.SECONDARY_DIFFICULTY_DATA?.byId || {};
+    const registered = item?.id ? registry[item.id] : null;
+    const stage = String(item?.id || module?.stage || '').match(/^(s[123])(?:-|$)/i)?.[1].toLowerCase();
+    const fallback = window.SECONDARY_DIFFICULTY_DATA?.stageDifficulty?.[stage];
+    return { ...item, ...(registered || fallback || {}), difficulty: item?.difficulty || registered?.difficulty || fallback?.difficulty, difficultyZh: item?.difficultyZh || registered?.difficultyZh || fallback?.difficultyZh };
+  };
+  function itemsFor(module) {
+    return rawItemsFor(module).map((item) => difficultyFor(item, module));
   }
 
   function flattenListening(scripts) {
@@ -437,7 +448,8 @@
     if (!items.length) return `<section class="task-board"><div class="empty">This original module is being prepared. · 此原創單元正在準備中。</div></section>`;
     if (state.index >= items.length) state.index = 0;
     const item = items[state.index];
-    const header = `<section class="task-board"><header class="task-top"><div><p class="eyebrow">${escape(stage().code)} · ${escape(module.title.toUpperCase())}</p><h2>${escape(module.title)} <span class="zh">${escape(module.zh)}</span></h2><small>Original practice · 原創練習</small></div><span class="step">${state.index + 1} / ${items.length}</span></header>${examStrip(module, items)}${sessionProgress(module, items)}`;
+    const difficultyTag = item.difficulty ? `<span class="difficulty-tag">${escape(item.difficulty)} · ${escape(item.difficultyZh || '')}</span>` : '';
+    const header = `<section class="task-board"><header class="task-top"><div><p class="eyebrow">${escape(stage().code)} · ${escape(module.title.toUpperCase())}</p><h2>${escape(module.title)} <span class="zh">${escape(module.zh)}</span></h2>${difficultyTag}<small>Original practice · 原創練習</small></div><span class="step">${state.index + 1} / ${items.length}</span></header>${examStrip(module, items)}${sessionProgress(module, items)}`;
     const body = renderItem(item, module, items.length);
     return `${header}${body}</section>`;
   }

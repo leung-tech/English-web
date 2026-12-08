@@ -13,6 +13,7 @@ run_step 'Primary and shared quality audit' node .quality-audit.js
 run_step 'S1–S3 vocabulary runtime audit' node secondary-vocabulary-runtime-audit.js
 run_step 'S1–S3 curriculum alignment audit' node secondary-curriculum-alignment-audit.js
 run_step 'S1–S3 complete audit' node secondary-s1-s3-audit.js
+run_step 'S1–S3 explicit difficulty source audit' node secondary-difficulty-source-audit.js
 run_step 'S4–S6 content and difficulty audit' node senior-english-audit.js
 run_step 'S4–S6 explicit difficulty source audit' node senior-difficulty-source-audit.js
 run_step 'P1–S6 scoring contract audit' node scoring-contract-audit.js
