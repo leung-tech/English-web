@@ -265,6 +265,25 @@ for (const grade of [4, 5, 6]) {
   expect(oral.length >= 2, `P${grade}: senior oral library should have at least two oral activities`);
 }
 
+// Public learning pages must remain no-AI and must never submit learner writing or speaking.
+const publicControllers = ['app.js', 'secondary/secondary.js', 'senior/senior.js'];
+const publicSource = publicControllers.map((file) => fs.readFileSync(file, 'utf8')).join('\n');
+const forbiddenNoAiUi = [
+  'data-ai-writing-submit',
+  'Submit this writing for AI feedback',
+  'stored in your private account for grade-level formative feedback',
+  'writing-ai-panel',
+  'Formative AI feedback'
+];
+for (const phrase of forbiddenNoAiUi) expect(!publicSource.includes(phrase), `Public writing UI still contains prohibited AI wording: ${phrase}`);
+expect(!/invokeLLM|generateText|openai|gemini/i.test(publicSource), 'Public learning controllers must not call an AI service');
+expect(publicSource.includes('Self-review only · 只供自我檢查'), 'Public writing pages must show the local self-review boundary');
+
+const accountSource = fs.readFileSync('account-sync.js', 'utf8');
+expect(accountSource.includes("const allowedSkills = new Set(['reading', 'language', 'listening']);"), 'Account sync must whitelist objective skills only');
+expect(publicSource.includes('if (!item.selfCheck && !item.writingTask)'), 'Practice controller must exclude writing/self-check items from account sync');
+expect(!/data-ai-writing-submit|Submit this writing for AI feedback/i.test(accountSource), 'Account sync must not expose a writing submission action');
+
 info.push(`Grades checked: ${grades.length}`);
 info.push(`Writing models checked: ${models.length}`);
 info.push(`Writing quiz items checked: ${models.reduce((sum, model) => sum + (ctx.window.WRITING_ERROR_QUIZZES?.[model.id]?.length || 0), 0)}`);
@@ -277,5 +296,6 @@ info.push(`S1 Core items checked: ${s1CoreGrammar.length + s1CoreVocabulary.leng
 info.push(`S2 Develop items checked: ${s2Grammar.length + s2Vocabulary.length + s2ReadingQuestions.length + s2Listening.flatMap((script) => script.questions).length + s2Writing.length + s2Speaking.length}`);
 info.push(`S2 Connect items checked: ${s2ConnectGrammar.length + s2ConnectVocabulary.length + s2ConnectReadingQuestions.length + s2ConnectListening.flatMap((script) => script.questions).length + s2ConnectWriting.length + s2ConnectSpeaking.length}`);
 info.push(`S2 Action items checked: ${s2ActionGrammar.length + s2ActionVocabulary.length + s2ActionReadingQuestions.length + s2ActionListening.flatMap((script) => script.questions).length + s2ActionWriting.length + s2ActionSpeaking.length + s2ActionDialogueChecks.length}`);
+info.push(`No-AI public-flow contract checked: ${publicControllers.length} controllers and account-sync boundary`);
 console.log(JSON.stringify({ status: issues.length ? 'issues_found' : 'passed', info, issues }, null, 2));
 process.exitCode = issues.length ? 1 : 0;

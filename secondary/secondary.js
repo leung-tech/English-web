@@ -506,8 +506,8 @@
       <textarea class="draft" id="draft" placeholder="Write in English here… · 在此以英文寫作…">${escape(getDraft(currentModule().id))}</textarea>
       <div class="word-row"><span id="word-count">${getDraft(currentModule().id).trim().split(/\s+/).filter(Boolean).length} words · ${getDraft(currentModule().id).trim().split(/\s+/).filter(Boolean).length} 字</span><span>Target: ${target}+ words · 最少 ${target} 字</span></div>
       <div class="controls"><button class="primary" data-record-writing="${target}">Record completion · 記錄完成</button><button class="secondary" data-say="${escape(item.model || item.prompt || '')}">▶ Replay task · 重播題目</button><button class="secondary" data-clear-draft>Clear draft · 清除草稿</button></div>
-      <section class="feedback writing-ai-panel"><strong>AI feedback for this writing · 此寫作題目的 AI 評語</strong><p>When you choose Submit, this completed article is stored in your private account for grade-level formative feedback. It is not an official score. <span class="zh">按提交後，文章才會儲存到你的私人帳戶並取得按年級的形成性評語；這並非官方分數。</span></p><button class="secondary" type="button" data-ai-writing-submit>Submit this writing for AI feedback · 提交此文章取得 AI 評語</button><div data-ai-writing-feedback aria-live="polite"></div></section>
-      <div class="feedback">This is a completion self-check. It does not score language quality automatically unless you choose the AI feedback submission above.<span class="zh">此為完成自我檢查；除非你按上方提交 AI 評語，否則不會自動評核語言質素。</span></div>`;
+      <section class="feedback"><strong>Self-review only · 只供自我檢查</strong><p>Your draft stays in this browser. Use the plan, language bank and model to revise; nothing is uploaded, stored or automatically marked. <span class="zh">文章只留在此瀏覽器。請用規劃、語言庫及範本修訂；不會上載、儲存或自動評核。</span></p></section>
+      <div class="feedback">This is a completion self-check and does not score language quality automatically.<span class="zh">此為完成自我檢查，不會自動評核語言質素。</span></div>`;
   }
 
   function renderSpeaking(item) {
@@ -595,13 +595,6 @@
     root.querySelectorAll('[data-clear-draft]').forEach((button) => button.addEventListener('click', () => { clearDraft(currentModule().id); render(); }));
     root.querySelectorAll('[data-clear-progress]').forEach((button) => button.addEventListener('click', () => { transientStore.clear(); render(); }));
     root.querySelectorAll('[data-record-writing]').forEach((button) => button.addEventListener('click', () => { const count = ($('#draft')?.value || '').trim().split(/\s+/).filter(Boolean).length; const target = Number(button.dataset.recordWriting); const box = document.createElement('div'); box.className = `feedback ${count >= target ? 'good' : 'bad'}`; box.innerHTML = count >= target ? '<strong>✓ Completion recorded locally.</strong><br>Keep checking your evidence, organisation and accuracy.' : `<strong>Keep writing.</strong><br>You have ${count} words. Aim for at least ${target}.`; button.closest('.task-board').appendChild(box); if (count >= target) mark(currentModule().id, true, false); }));
-    root.querySelectorAll('[data-ai-writing-submit]').forEach((button) => {
-      button.disabled = true;
-      button.textContent = 'Automated feedback paused · 自動評語已暫停';
-      button.closest('.writing-ai-panel')?.querySelector('strong')?.replaceChildren('Self-review only · 只供自我檢查');
-      const output = root.querySelector('[data-ai-writing-feedback]');
-      if (output) output.innerHTML = '<p>Your writing stays in this browser. Use the plan, language bank and model to revise; nothing is submitted, stored or automatically marked. <span class="zh">文章只留在此瀏覽器。請用規劃、語言庫及範本修訂；系統不會提交、儲存或自動評分。</span></p>';
-    });
   }
 
   function render() { root.innerHTML = renderShell(); bind(); }

@@ -1410,15 +1410,14 @@ function showView(name) {
     const writingGuide = item.writing ? `<section class="writing-guide"><strong>${item.selfCheck ? 'Writing reminder' : item.s2Action ? 'S2 ACTION WRITING · 原創練習' : item.s2Connect ? 'S2 CONNECT WRITING · 原創練習' : item.s2Develop ? 'S2 DEVELOP WRITING · 原創練習' : item.s1Core ? 'S1 CORE WRITING · 原創練習' : item.writingTask ? 'PRE-S1-STYLE WRITING · 原創銜接寫作' : 'Writing check'}</strong><p>${item.selfCheck ? '先完成你的想法，再讀一次，確保每句都有清楚的意思。' : item.writingTask ? '這是自我檢查寫作題；系統只會確認已達最低字數，並不會自動評核內容質素。' : '輸入完整英文句子。留意大寫字母、主語、動詞和句號。'}</p></section>` : '';
     const mockWritingPlan = item.writingTask ? `<section class="writing-guide"><strong>Plan before you write · 先規劃再寫</strong><p>${item.writingTask.plan.map(([label, detail]) => `<b>${escape(label)}</b><br>${escape(detail)}`).join('<br><br>')}</p></section>` : '';
     let response = '';
-    const aiWritingAction = (item.writingTask || item.multiline) ? `<section class="writing-ai-panel"><strong>AI feedback for this writing · 此寫作題目的 AI 評語</strong><p>完成原有題目後，可把這篇文章提交至你的私人帳戶，按年級取得形成性評語。訪客不會提交或儲存文章。</p><button class="secondary" id="ai-writing-submit" type="button">Submit this writing for AI feedback · 提交此文章取得 AI 評語</button><div id="ai-writing-feedback" aria-live="polite"></div></section>` : '';
     if (item.writingTask) {
-      response = `${mockWritingPlan}<textarea class="answer-field" id="answer-field" rows="10" placeholder="Write your English response here... · 在此寫下你的英文答案" style="padding:12px;resize:vertical">${escape(session.drafts[session.index] || '')}</textarea><p class="question-zh">Target: ${escape(item.writingTask.target)} · 目標篇幅；at least ${item.writingTask.minWords} words are needed to complete this self-check. · 最少 ${item.writingTask.minWords} 字才可完成自我檢查。</p>${aiWritingAction}`;
+      response = `${mockWritingPlan}<textarea class="answer-field" id="answer-field" rows="10" placeholder="Write your English response here... · 在此寫下你的英文答案" style="padding:12px;resize:vertical">${escape(session.drafts[session.index] || '')}</textarea><p class="question-zh">Target: ${escape(item.writingTask.target)} · 目標篇幅；at least ${item.writingTask.minWords} words are needed to complete this self-check. · 最少 ${item.writingTask.minWords} 字才可完成自我檢查。</p>`;
     } else if (item.selfCheck) {
       response = `<label class="choice ${session.drafts[session.index] === 'confirmed' ? 'selected' : ''}" for="self-check"><input id="self-check" type="checkbox" ${session.drafts[session.index] === 'confirmed' ? 'checked' : ''} style="accent-color:#214d7a;width:17px;height:17px"><span>${escape(item.selfCheck)}</span></label>`;
     } else if (item.options) {
       response = `<div class="choices">${item.options.map((choice, index) => `<button class="choice ${session.drafts[session.index] === String(index) ? 'selected' : ''}" data-choice="${index}"><i class="choice-token">${String.fromCharCode(65 + index)}</i><span>${escape(choice)}</span></button>`).join('')}</div>`;
     } else if (item.multiline) {
-      response = `<textarea class="answer-field" id="answer-field" rows="5" placeholder="Write your English sentences here..." style="padding:12px;resize:vertical">${escape(session.drafts[session.index] || '')}</textarea>${aiWritingAction}`;
+      response = `<textarea class="answer-field" id="answer-field" rows="5" placeholder="Write your English sentences here..." style="padding:12px;resize:vertical">${escape(session.drafts[session.index] || '')}</textarea>`;
     } else {
       response = `<input class="answer-field" id="answer-field" autocomplete="off" inputmode="text" placeholder="Write your answer in English" value="${escape(session.drafts[session.index] || '')}">`;
     }
@@ -1450,13 +1449,6 @@ function showView(name) {
     }));
     $('#self-check')?.addEventListener('change', (event) => { if (item.flashcard && event.target.checked && !session.revealed?.[session.index]) { event.target.checked = false; toast('Reveal the meaning first · 請先顯示字詞意思。'); return; } session.drafts[session.index] = event.target.checked ? 'confirmed' : ''; });
     $('#answer-field')?.addEventListener('input', (event) => { session.drafts[session.index] = event.target.value; });
-    const legacyWritingAction = $('#ai-writing-submit');
-    if (legacyWritingAction) {
-      legacyWritingAction.disabled = true;
-      legacyWritingAction.textContent = 'Automated feedback paused · 自動評語已暫停';
-      legacyWritingAction.closest('.writing-ai-panel')?.querySelector('strong')?.replaceChildren('Self-review only · 只供自我檢查');
-      $('#ai-writing-feedback').innerHTML = '<p class="question-zh">Your writing stays in this browser. Use the plan, model and checklist to revise; nothing is submitted, stored or automatically marked. · 文章只留在此瀏覽器。請用規劃、範本及檢查表修訂；系統不會提交、儲存或自動評分。</p>';
-    }
     updateSessionProgress();
     renderTimedPractice();
   }
