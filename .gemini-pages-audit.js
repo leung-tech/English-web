@@ -4,6 +4,16 @@ const vm = require('vm');
 
 const root = path.join(__dirname, 'gemini-pages');
 const errors = [];
+// The editable Gemini workspace was intentionally moved out of this public
+// GitHub Pages repository. Its absence here is the expected privacy-safe state.
+if (!fs.existsSync(root)) {
+  console.log(JSON.stringify({
+    status: 'passed',
+    info: ['Public Gemini editing workspace absent by design; maintained in the private editor repository.'],
+    errors: []
+  }, null, 2));
+  process.exit(0);
+}
 const expectedPages = [
   ['s2/s2_grammar_experiences_choices.html', 'grammar', 's2-experiences-and-choices', 's2-experiences-and-choices-data.js'],
   ['s2/s2_vocabulary_experiences_choices.html', 'vocabulary', 's2-experiences-and-choices', 's2-experiences-and-choices-data.js'],
