@@ -10,19 +10,16 @@ vm.runInContext(fs.readFileSync('senior/senior-data.js', 'utf8'), context, { fil
 vm.runInContext(fs.readFileSync('senior/senior-extension-2.js', 'utf8'), context, { filename: 'senior-extension-2.js' });
 vm.runInContext(fs.readFileSync('senior/senior-extension-3.js', 'utf8'), context, { filename: 'senior-extension-3.js' });
 vm.runInContext(fs.readFileSync('senior/senior-extension-4.js', 'utf8'), context, { filename: 'senior-extension-4.js' });
-for (const file of ['senior/senior-extension-5.js', 'senior/senior-extension-6.js', 'senior/senior-extension-7.js', 'senior/senior-extension-8.js', 'senior/senior-extension-9.js', 'senior/senior-extension-10.js', 'senior/senior-extension-11.js']) {
+for (const file of ['senior/senior-extension-5.js', 'senior/senior-extension-6.js', 'senior/senior-extension-7.js', 'senior/senior-extension-8.js', 'senior/senior-extension-9.js', 'senior/senior-extension-10.js', 'senior/senior-extension-11.js', 'senior/senior-difficulty-data.js']) {
   vm.runInContext(fs.readFileSync(file, 'utf8'), context, { filename: file });
 }
 const data = context.window.SENIOR_ENGLISH_STUDIO || {};
+const difficultyData = context.window.SENIOR_DIFFICULTY_DATA || {};
 const failures = [];
-const stageDifficulty = { s4: ['Foundation · 基礎', 'Foundation · 基礎'], s5: ['Intermediate · 中階', 'Intermediate · 中階'], s6: ['Advanced · 進階', 'Advanced · 進階'] };
-(data.modules || []).forEach((module) => {
-  if (!['paper3', 'paper4', 'oral'].includes(module.skill)) return;
-  (module.items || []).forEach((item) => { if (!item.difficulty) [item.difficulty, item.difficultyZh] = stageDifficulty[module.stage] || ['Practice', '練習']; });
-});
+if (difficultyData.assignedIds?.length !== 48) failures.push(`difficulty data layer assigned ${difficultyData.assignedIds?.length || 0}/48 items`);
 
 if (!index.includes('Original preparation only — not an official HKDSE paper, marking scheme or score prediction.')) failures.push('missing visible non-official HKDSE boundary');
-if (!index.includes('senior-data.js') || !index.includes('senior-extension-2.js') || !index.includes('senior-extension-3.js') || !index.includes('senior-extension-4.js') || !index.includes('senior-extension-11.js') || !index.includes('senior.js')) failures.push('senior assets are not loaded');
+if (!index.includes('senior-data.js') || !index.includes('senior-extension-2.js') || !index.includes('senior-extension-3.js') || !index.includes('senior-extension-4.js') || !index.includes('senior-extension-11.js') || !index.includes('senior-difficulty-data.js') || !index.includes('senior.js')) failures.push('senior assets are not loaded');
 if (!app.includes('Self-review only · 只供自我檢查') || !app.includes('never uploaded or automatically marked')) failures.push('writing self-review/no-upload boundary is missing');
 if (!app.includes('No automated speaking-quality score')) failures.push('speaking quality boundary is missing');
 if (!app.includes('Guided self-review only')) failures.push('Paper 2 self-review boundary is missing');
