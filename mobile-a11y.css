@@ -12,6 +12,9 @@ img, video, iframe, table { max-width: 100%; }
 
 @media (max-width: 600px) {
   body { font-size: 15px; }
+  h1, h2, h3, h4, p, li, label, .feedback, .context, .notice, .boundary,
+  .task-top, .section-heading, .session-meta { overflow-wrap: anywhere; }
+  .zh, .bi-zh, .hero-zh, .question-zh { word-break: normal; overflow-wrap: anywhere; }
   button, .primary, .secondary, .nav-btn, .top-links a, header nav a,
   .entry-account, .entry-guest, .stage-btn, .route-btn,
   .stage-button, .skill-button, .module-button, .grade-btn, .hint-btn,
@@ -23,11 +26,15 @@ img, video, iframe, table { max-width: 100%; }
   .top-actions, .top-links, .controls, .button-group, .hero-actions, .result-actions { gap: 8px; }
   .top-actions a, .top-links a, header nav a, .entry-account, .entry-guest {
     display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    white-space: normal;
   }
   .zh { line-height: 1.65; }
   p, li, label, .feedback, .context, .notice, .boundary { overflow-wrap: anywhere; }
   .task-card, .task-board, .question-card { max-width: 100%; }
   .task-top h2, .task-board h2, .question-card h2 { line-height: 1.2; overflow-wrap: anywhere; }
+  .session-meta { min-width: 0; text-align: left; }
+  .session-meta strong, .session-meta span { line-height: 1.45; }
+  .board-title h2, .scope-view-header h1, .review-header h1, .models-header h1 { line-height: 1.18; }
   .option, .paper3-options label, .quiz-choice { min-height: 48px; padding: 11px 12px; font-size: 14px; line-height: 1.5; }
   .controls > button, .button-group > button, .result-actions > button { flex: 1 1 160px; }
   input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; }

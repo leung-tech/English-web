@@ -1,6 +1,6 @@
 :root { color-scheme: light; font-family: Inter, "Noto Sans TC", system-ui, sans-serif; background:#f7f5ef; color:#18252d; }
 * { box-sizing:border-box; }
-body { margin:0; min-width:320px; }
+body { margin:0; min-width:320px; overflow-x:hidden; }
 button, input, select { font:inherit; }
 button, a { -webkit-tap-highlight-color:transparent; }
 .page-shell { width:min(100%, 1040px); margin:0 auto; padding:24px 24px 40px; }
@@ -24,7 +24,7 @@ h1 span { color:#c66042; }
 .field { display:grid; gap:6px; color:#304852; font-weight:700; font-size:.9rem; }
 .field input, .field select { background:#fff; border:1px solid #aebcc0; border-radius:5px; color:#18252d; min-height:44px; padding:9px 11px; }
 .field input:focus, .field select:focus, button:focus-visible, a:focus-visible { outline:3px solid #e4b460; outline-offset:2px; }
-.help, .fine-print { color:#5e6d73; font-size:.88rem; line-height:1.55; margin:0; }
+.help, .fine-print { color:#5e6d73; font-size:.88rem; line-height:1.6; margin:0; overflow-wrap:anywhere; }
 .checkline { display:flex; align-items:flex-start; gap:9px; color:#304852; font-size:.9rem; line-height:1.45; }
 .checkline input { margin-top:4px; width:18px; height:18px; accent-color:#0d7180; }
 .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px; }
@@ -35,7 +35,7 @@ button:active { transform:scale(.98); }
 .secondary { background:#fff; border-color:#8aa0a6; color:#164b62; }
 .danger { background:#8e392b; color:white; }
 button:disabled { cursor:not-allowed; opacity:.55; }
-.notice { border-left:4px solid #0d7180; background:#e7f3f3; color:#164b62; line-height:1.5; padding:12px 14px; }
+.notice { border-left:4px solid #0d7180; background:#e7f3f3; color:#164b62; line-height:1.6; padding:12px 14px; overflow-wrap:anywhere; }
 .notice.error { border-color:#a23e30; background:#fcebe8; color:#7a281d; }
 .notice.success { border-color:#3d7c51; background:#ebf6ee; color:#205831; }
 .hidden { display:none !important; }
@@ -45,7 +45,7 @@ button:disabled { cursor:not-allowed; opacity:.55; }
 .metric { background:#f8fbfa; padding:16px; }
 .metric strong { color:#0d7180; display:block; font-size:1.65rem; }
 .metric span { color:#52666d; display:block; font-size:.85rem; margin-top:4px; }
-.privacy-note { background:#f4eee4; color:#564635; border-left:4px solid #c98a31; font-size:.9rem; line-height:1.55; padding:13px 15px; }
+.privacy-note { background:#f4eee4; color:#564635; border-left:4px solid #c98a31; font-size:.9rem; line-height:1.6; padding:13px 15px; overflow-wrap:anywhere; }
 .admin-table { border-collapse:collapse; width:100%; font-size:.9rem; }
 .admin-table th, .admin-table td { border-bottom:1px solid #d6ddd9; padding:10px 8px; text-align:left; vertical-align:top; }
 .admin-table th { color:#496069; font-size:.78rem; letter-spacing:.05em; text-transform:uppercase; }
@@ -53,5 +53,6 @@ button:disabled { cursor:not-allowed; opacity:.55; }
 .status.pendingDeletion { background:#fbe9e5; color:#8b3528; }
 .admin-empty { color:#5e6d73; padding:12px 0; }
 footer { color:#718086; font-size:.78rem; line-height:1.5; margin-top:34px; }
-@media (max-width:700px) { .page-shell { padding:18px 16px 30px; } .masthead { align-items:flex-start; flex-direction:column; gap:9px; } .intro { padding-top:36px; } .two-column { grid-template-columns:1fr; } .metric-grid { grid-template-columns:1fr; } .account-head { flex-direction:column; } .admin-table { display:block; overflow-x:auto; white-space:nowrap; } }
+@media (max-width:700px) { .page-shell { padding:18px 16px 30px; } .masthead { align-items:flex-start; flex-direction:column; gap:9px; } .brand { line-height:1.35; overflow-wrap:anywhere; } .intro { padding-top:36px; } .intro > p:last-child { line-height:1.75; } .two-column { grid-template-columns:1fr; } .metric-grid { grid-template-columns:1fr; } .account-head { flex-direction:column; } .actions { align-items:stretch; } .actions button { flex:1 1 100%; width:100%; } .panel { padding:20px 16px; } .panel h2 { line-height:1.25; } .checkline { line-height:1.6; } .admin-table { display:block; overflow-x:auto; white-space:nowrap; } }
+@media (max-width:380px) { .page-shell { padding-left:12px; padding-right:12px; } .intro { padding-top:28px; } h1 { font-size:2.15rem; line-height:1.02; } .return-link { font-size:.88rem; } }
 @media (prefers-reduced-motion:no-preference) { button { transition:background-color 150ms ease-out, transform 120ms ease-out; } }
