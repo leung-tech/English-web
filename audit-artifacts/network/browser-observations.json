@@ -1,0 +1,26 @@
+{
+  "base": "http://127.0.0.1:4185/",
+  "disclosure": {
+    "scripts": [
+      "http://127.0.0.1:4185/english-scope.js?v=20260820-fullbank2",
+      "http://127.0.0.1:4185/junior-rewards.js?v=20260821-rewards1",
+      "http://127.0.0.1:4185/writing-models.js?v=20260820-fullbank2",
+      "http://127.0.0.1:4185/pre-s1-writing-model.js?v=20260821-pres1writing1",
+      "http://127.0.0.1:4185/senior-oral-listening.js?v=20260820-fullbank2",
+      "http://127.0.0.1:4185/listening-speaking-extension.js?v=20260820-fullbank2",
+      "http://127.0.0.1:4185/junior-senior-extension.js?v=20260820-fullbank2",
+      "http://127.0.0.1:4185/question-bank-expansion.js?v=20260820-fullbank2",
+      "http://127.0.0.1:4185/hong-kong-learning-cycles.js?v=20260820-hkpack1",
+      "http://127.0.0.1:4185/junior-pre-s1-expansion.js?v=20260826-primaryaudit1",
+      "http://127.0.0.1:4185/pre-s1-review-guide.js?v=20260820-pres1review1",
+      "http://127.0.0.1:4185/primary-curriculum-coverage-extension.js?v=20260826-primaryaudit1",
+      "http://127.0.0.1:4185/p5-p6-s1-interview-extension.js?v=20260823-s1interview1",
+      "http://127.0.0.1:4185/p1-p4-grammar-focus-extension.js?v=20260826-primaryaudit1",
+      "http://127.0.0.1:4185/timed-practice.js?v=20260826-timed2",
+      "http://127.0.0.1:4185/app.js?v=20261208-fix1",
+      "http://127.0.0.1:4185/account-sync.js?v=20261208-fix1"
+    ],
+    "body": 2045,
+    "html": true
+  }
+}
