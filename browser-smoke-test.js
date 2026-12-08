@@ -216,12 +216,21 @@ async function answerSeniorStage(page, stage) {
   const scoreBefore = await page.allText('.exam-metric');
   check(await page.exists('[data-exam-start]'), `${stage} did not expose timed score start`);
   await page.click('[data-exam-start]');
-  await page.click('[data-choice]');
-  await page.click('[data-check]');
-  check(await page.exists('.feedback.good, .feedback.bad'), `${stage} did not produce answer feedback`);
-  const scoreAfter = await page.allText('.exam-metric');
-  check(/\d+\s*\/\s*\d+/.test(scoreAfter), `${stage} timed score is missing (${JSON.stringify(scoreAfter)})`);
-  console.log(`  ${stage} answer and score (${scoreBefore.trim()} → ${scoreAfter.trim()}): passed`);
+  const step = await page.text('.step');
+  const total = Number(step.match(/\d+\s*\/\s*(\d+)/)?.[1] || 1);
+  for (let index = 0; index < total; index += 1) {
+    check(await page.count('[data-choice]') > 0, `${stage} timed question ${index + 1} has no choices`);
+    await page.click('[data-choice]');
+    await page.click('[data-check]');
+    check(await page.exists('.feedback.good, .feedback.bad'), `${stage} question ${index + 1} did not produce feedback`);
+    if (index + 1 < total) await page.click('[data-next]');
+  }
+  check(await page.exists('[data-exam-finish]'), `${stage} did not expose the final submit action`);
+  await page.click('[data-exam-finish]');
+  check(await page.exists('.timed-practice-result'), `${stage} did not show the final timed result`);
+  const scoreAfter = await page.allText('.timed-practice-result, .exam-metric');
+  check(/\d+\s*\/\s*\d+/.test(scoreAfter), `${stage} final timed score is missing (${JSON.stringify(scoreAfter)})`);
+  console.log(`  ${stage} complete timed answer and score (${scoreBefore.trim()} → ${scoreAfter.trim()}): passed`);
 }
 
 async function main() {
