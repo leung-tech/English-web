@@ -1,8 +1,8 @@
 (function () {
   'use strict';
   const basePath = '/English-web';
-  const allowedSkills = new Set(['reading', 'language', 'listening']);
-  const skillMap = { read: 'reading', reading: 'reading', language: 'language', grammar: 'language', listen: 'listening', listening: 'listening', paper3: 'listening' };
+  const allowedSkills = new Set(['reading', 'language', 'listening', 'paper2', 'paper4', 'oral']);
+  const skillMap = { read: 'reading', reading: 'reading', language: 'language', grammar: 'language', listen: 'listening', listening: 'listening', paper2: 'paper2', paper3: 'listening', paper4: 'paper4', oral: 'oral' };
   const isGuest = () => new URL(location.href).searchParams.get('guest') === '1';
   const accountUrl = (returnTo = location.href) => `${basePath}/account/?returnTo=${encodeURIComponent(returnTo)}`;
   const ident = (value, fallback) => /^[A-Za-z0-9_.-]{2,128}$/.test(String(value || fallback || '').trim()) ? String(value || fallback).trim() : null;
@@ -68,7 +68,7 @@
     const content = isGuest()
       ? '<strong>Guest practice · 訪客練習</strong><span>You can practise now. Results are not stored in an account or this browser. Sign in when you want private objective-progress records. · 你可即時練習；結果不會儲存在帳戶或此瀏覽器。需要保存客觀題進度時才登入。</span>'
       : user
-        ? '<strong>Private account connected · 已連接私人帳戶</strong><span>Checked reading, language and fixed-answer listening results can be saved privately. · 已核對的閱讀、語言運用及固定答案聆聽結果可保存到私人帳戶。</span>'
+        ? '<strong>Private account connected · 已連接私人帳戶</strong><span>Checked objective reading, language, listening, Paper 2, Paper 4 and oral decision results can be saved privately; writing drafts and speaking plans stay local. · 已核對的閱讀、語言運用、聆聽、卷二、卷四及口語選擇題結果可保存到私人帳戶；寫作草稿及口語計劃只留本機。</span>'
         : `<strong>Choose how to start · 選擇開始方式</strong><span><a href="${accountUrl()}">Sign in / register · 登入／註冊</a> to save objective progress, or <a href="?guest=1">continue as guest · 不登入直接練習</a>. · 登入後才會保存客觀題進度；也可不登入直接練習。</span>`;
     notices.forEach((notice) => { notice.innerHTML = content; });
   }

@@ -15,6 +15,11 @@ for (const file of ['senior/senior-extension-5.js', 'senior/senior-extension-6.j
 }
 const data = context.window.SENIOR_ENGLISH_STUDIO || {};
 const failures = [];
+const stageDifficulty = { s4: ['Foundation · 基礎', 'Foundation · 基礎'], s5: ['Intermediate · 中階', 'Intermediate · 中階'], s6: ['Advanced · 進階', 'Advanced · 進階'] };
+(data.modules || []).forEach((module) => {
+  if (!['paper3', 'paper4', 'oral'].includes(module.skill)) return;
+  (module.items || []).forEach((item) => { if (!item.difficulty) [item.difficulty, item.difficultyZh] = stageDifficulty[module.stage] || ['Practice', '練習']; });
+});
 
 if (!index.includes('Original preparation only — not an official HKDSE paper, marking scheme or score prediction.')) failures.push('missing visible non-official HKDSE boundary');
 if (!index.includes('senior-data.js') || !index.includes('senior-extension-2.js') || !index.includes('senior-extension-3.js') || !index.includes('senior-extension-4.js') || !index.includes('senior-extension-11.js') || !index.includes('senior.js')) failures.push('senior assets are not loaded');
@@ -73,6 +78,10 @@ if (!guidedOral.length || !guidedOral.every((item) => item.roleCard && item.rubr
 if (!decisionOral.length || !decisionOral.every((item) => item.prompt && item.zh && item.context && Array.isArray(item.options) && item.options.length === 4 && Number.isInteger(item.answer) && item.answer >= 0 && item.answer < 4 && item.explanation && item.explanationZh && item.hint)) failures.push('oral decision checks are missing bilingual prompts, four valid options or explanations');
 ['group','individual'].forEach((format) => { if (!allOral.some((item) => item.format === format)) failures.push(`missing oral format: ${format}`); });
 ['Foundation','Intermediate','Advanced'].forEach((level) => { if (!allPaper3.some((item) => item.difficulty?.startsWith(level)) || !allOral.some((item) => item.difficulty?.startsWith(level))) failures.push(`missing graduated level: ${level}`); });
+['paper3','paper4','oral'].forEach((skill) => {
+  const items = (data.modules || []).filter((module) => module.skill === skill).flatMap((module) => module.items || []);
+  if (items.some((item) => !item.difficulty || !item.difficultyZh)) failures.push(`${skill} items are missing explicit difficulty labels`);
+});
 
 console.log(JSON.stringify({ status: failures.length ? 'failed' : 'passed', report, failures }, null, 2));
 process.exitCode = failures.length ? 1 : 0;

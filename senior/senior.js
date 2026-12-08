@@ -1,6 +1,13 @@
 (() => {
   const studio = window.SENIOR_ENGLISH_STUDIO;
   if (!studio) return;
+  const stageDifficulty = { s4: ['Foundation · 基礎', 'Foundation · 基礎'], s5: ['Intermediate · 中階', 'Intermediate · 中階'], s6: ['Advanced · 進階', 'Advanced · 進階'] };
+  studio.modules.forEach((currentModule) => {
+    if (!['paper3', 'paper4', 'oral'].includes(currentModule.skill)) return;
+    (currentModule.items || []).forEach((item) => {
+      if (!item.difficulty) [item.difficulty, item.difficultyZh] = stageDifficulty[currentModule.stage] || ['Practice', '練習'];
+    });
+  });
   const $ = (selector) => document.querySelector(selector);
   const escape = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' })[char]);
   const letters = ['A','B','C','D'];
@@ -9,8 +16,20 @@
   const reviewKey = 'senior-english-studio-paper2-selfreview-v1';
   const paper3Key = 'senior-english-studio-paper3-notes-v1';
   const transientStore = new Map();
-  const get = (key, fallback) => transientStore.has(key) ? JSON.parse(JSON.stringify(transientStore.get(key))) : JSON.parse(JSON.stringify(fallback));
-  const set = (key, value) => transientStore.set(key, JSON.parse(JSON.stringify(value)));
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+  const get = (key, fallback) => {
+    if (transientStore.has(key)) return clone(transientStore.get(key));
+    try {
+      const stored = window.localStorage.getItem(key);
+      if (stored !== null) { const parsed = JSON.parse(stored); transientStore.set(key, parsed); return clone(parsed); }
+    } catch (error) { /* Private mode or malformed data: use the in-memory fallback. */ }
+    return clone(fallback);
+  };
+  const set = (key, value) => {
+    const copy = clone(value);
+    transientStore.set(key, copy);
+    try { window.localStorage.setItem(key, JSON.stringify(copy)); } catch (error) { /* Storage can be unavailable. */ }
+  };
   const state = { stage:'s4', skill:'grammar', moduleId:null, index:0, selected:null, checked:false, showTranscript:false, paper3Answers:{}, paper3Checked:false, exam:null };
   let examTimer = null;
   const accountReturnKey = 'senior-english-account-return-v1';
@@ -119,7 +138,7 @@
     const vocabulary = (item.vocabularyBank || []).map(([title,terms]) => `<section class="vocab-cluster"><h4>${escape(title)}</h4><ul>${terms.map((term) => `<li>${escape(term)}</li>`).join('')}</ul></section>`).join('');
     const studentModels = (item.studentModels || []).map((model) => `<section class="student-model"><div><p class="eyebrow">${escape(model.label)}</p><h4>${escape(model.focus)}</h4></div><p class="model">${escape(model.text)}</p><ul>${(model.notes || []).map((note) => `<li>${escape(note)}</li>`).join('')}</ul></section>`).join('');
     const challenges = (item.revisionChallenges || []).map((challenge) => `<li>${escape(challenge)}</li>`).join('');
-    return `<article class="task-card"><div class="task-top"><div><p class="eyebrow">${escape(current.title.toUpperCase())} · ORIGINAL SCAFFOLD</p><h2>${escape(item.title)}<span class="zh">${escape(item.titleZh)}</span></h2></div><span class="step">${state.index + 1} / ${current.items.length}</span></div><p class="prompt">${bilingual(item.prompt,item.promptZh)}</p><div class="source-pack">${sourcePack}</div><div class="writing-columns"><section class="writing-card"><h3>Paragraph plan · 段落規劃</h3><ol>${paragraphMap}</ol></section><section class="writing-card"><h3>Core language bank · 核心語言庫</h3><ul>${language}${extraLanguage}</ul></section><section class="writing-card"><h3>Original model for analysis · 原創範本供分析</h3><p class="model">${escape(item.model)}</p></section><section class="writing-card"><h3>Self-check · 自我檢查</h3><p>${escape(item.selfCheck)}</p></section></div>${vocabulary ? `<section class="resource-section"><h3>Precision vocabulary bank · 精準詞彙庫</h3><div class="vocab-grid">${vocabulary}</div></section>` : ''}${studentModels ? `<section class="resource-section"><h3>Student samples for analysis · 學生範本供分析</h3><div class="student-model-grid">${studentModels}</div></section>` : ''}${challenges ? `<section class="revision-box"><h3>Revision challenges · 修訂挑戰</h3><ul>${challenges}</ul></section>` : ''}<div class="draft-wrap"><label for="senior-draft">My draft · 我的草稿 <span class="zh">Practice target: ${item.minWords}–${item.minWords + 40} words · 練習目標字數，不是官方字數要求。</span></label><textarea id="senior-draft" class="draft" placeholder="Write your original response here… 在此寫你的原創回應…">${escape(saved)}</textarea><div class="draft-meta"><span id="draft-count">0 words</span> · This draft stays only in this browser session; it is never uploaded or automatically marked. <span class="zh">草稿只會留在目前瀏覽器工作階段，不會上載或自動評核。</span></div></div><div class="boundary"><strong>Self-review only · 只供自我檢查</strong><br>Use the samples, vocabulary bank, plan and self-check to revise your own response. <span class="zh">請運用範本、詞彙庫、段落規劃及自我檢查修訂自己的回應。</span></div></article>`;
+    return `<article class="task-card"><div class="task-top"><div><p class="eyebrow">${escape(current.title.toUpperCase())} · ORIGINAL SCAFFOLD</p><h2>${escape(item.title)}<span class="zh">${escape(item.titleZh)}</span></h2></div><span class="step">${state.index + 1} / ${current.items.length}</span></div><p class="prompt">${bilingual(item.prompt,item.promptZh)}</p><div class="source-pack">${sourcePack}</div><div class="writing-columns"><section class="writing-card"><h3>Paragraph plan · 段落規劃</h3><ol>${paragraphMap}</ol></section><section class="writing-card"><h3>Core language bank · 核心語言庫</h3><ul>${language}${extraLanguage}</ul></section><section class="writing-card"><h3>Original model for analysis · 原創範本供分析</h3><p class="model">${escape(item.model)}</p></section><section class="writing-card"><h3>Self-check · 自我檢查</h3><p>${escape(item.selfCheck)}</p></section></div>${vocabulary ? `<section class="resource-section"><h3>Precision vocabulary bank · 精準詞彙庫</h3><div class="vocab-grid">${vocabulary}</div></section>` : ''}${studentModels ? `<section class="resource-section"><h3>Student samples for analysis · 學生範本供分析</h3><div class="student-model-grid">${studentModels}</div></section>` : ''}${challenges ? `<section class="revision-box"><h3>Revision challenges · 修訂挑戰</h3><ul>${challenges}</ul></section>` : ''}<div class="draft-wrap"><label for="senior-draft">My draft · 我的草稿 <span class="zh">Practice target: ${item.minWords}–${item.minWords + 40} words · 練習目標字數，不是官方字數要求。</span></label><textarea id="senior-draft" class="draft" placeholder="Write your original response here… 在此寫你的原創回應…">${escape(saved)}</textarea><div class="draft-meta"><span id="draft-count">0 words</span> · This draft stays only in this browser; it is never uploaded or automatically marked. <span class="zh">草稿只會留在此瀏覽器，不會上載或自動評核。</span></div></div><div class="boundary"><strong>Self-review only · 只供自我檢查</strong><br>Use the samples, vocabulary bank, plan and self-check to revise your own response. <span class="zh">請運用範本、詞彙庫、段落規劃及自我檢查修訂自己的回應。</span></div></article>`;
   }
   function renderPaper2(item, current) {
     const checked = reviews()[item.id] || [];
@@ -187,7 +206,7 @@
     document.querySelectorAll('[data-stage]').forEach((button) => button.onclick = () => { stopExamTimer(); state.exam = null; state.stage = button.dataset.stage; state.skill = 'grammar'; state.moduleId = null; resetTask(); render(); });
     document.querySelectorAll('[data-skill]').forEach((button) => button.onclick = () => { stopExamTimer(); state.exam = null; state.skill = button.dataset.skill; state.moduleId = null; resetTask(); render(); });
     document.querySelectorAll('[data-module]').forEach((button) => button.onclick = () => { stopExamTimer(); state.exam = null; state.moduleId = button.dataset.module; resetTask(); render(); });
-    $('#clear-progress').onclick = () => { transientStore.clear(); resetTask(); render(); };
+    $('#clear-progress').onclick = () => { [progressKey, draftKey, reviewKey, paper3Key].forEach((key) => { transientStore.delete(key); try { window.localStorage.removeItem(key); } catch (error) { /* Storage can be unavailable. */ } }); resetTask(); render(); };
   }
   function bindTaskEvents() {
     document.querySelectorAll('[data-choice]').forEach((button) => button.onclick = () => { if (!state.checked && !state.exam?.test?.finished) { state.selected = Number(button.dataset.choice); renderTask(); } });

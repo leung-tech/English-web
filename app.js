@@ -14,8 +14,24 @@
   const state = { grade: 1, route: 'read', module: 'reading', session: null, modelGrade: 4, modelId: null, studyTab: 'mistakes', quiz: { modelId: null, index: 0, selected: null, results: [] } };
   const ACCOUNT_RETURN_KEY = 'primary-english-account-return-v1';
   const transientStore = new Map();
-  const safeGet = (key, fallback) => transientStore.has(key) ? JSON.parse(JSON.stringify(transientStore.get(key))) : JSON.parse(JSON.stringify(fallback));
-  const safeSet = (key, value) => transientStore.set(key, JSON.parse(JSON.stringify(value)));
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+  const safeGet = (key, fallback) => {
+    if (transientStore.has(key)) return clone(transientStore.get(key));
+    try {
+      const stored = window.localStorage.getItem(key);
+      if (stored !== null) {
+        const parsed = JSON.parse(stored);
+        transientStore.set(key, parsed);
+        return clone(parsed);
+      }
+    } catch (error) { /* Private mode or malformed data: use the in-memory fallback. */ }
+    return clone(fallback);
+  };
+  const safeSet = (key, value) => {
+    const copy = clone(value);
+    transientStore.set(key, copy);
+    try { window.localStorage.setItem(key, JSON.stringify(copy)); } catch (error) { /* Storage can be unavailable. */ }
+  };
   const escape = (value) => String(value ?? '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
   const normalize = (value) => String(value ?? '').trim().toLowerCase().replace(/[.,!?]/g, '').replace(/\s+/g, ' ');
   const wordCount = (value) => String(value ?? '').trim().split(/\s+/).filter(Boolean).length;
@@ -1537,9 +1553,10 @@ function showView(name) {
   function renderResult() {
     stopTimedPracticeClock();
     const results = state.session.results;
-    const correct = results.filter((result) => result?.correct).length;
-    const total = results.length;
-    const score = Math.round(correct / total * 100);
+    const objectiveIndexes = state.session.questions.map((item, index) => (!item.selfCheck && !item.writingTask ? index : null)).filter((index) => index !== null);
+    const correct = objectiveIndexes.filter((index) => results[index]?.correct).length;
+    const total = objectiveIndexes.length;
+    const score = total ? Math.round(correct / total * 100) : 0;
     const incorrect = total - correct;
     const examSummary = state.session.exam ? timedPracticeSummary(state.session) : null;
     const isTimedResult = Boolean(examSummary && state.session.exam?.startedAt);

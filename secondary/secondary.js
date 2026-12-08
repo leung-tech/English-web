@@ -209,17 +209,30 @@
     return {};
   }
 
+  function normalizeVocabularyItem(item) {
+    const normalized = normalizeTuple(item, 'vocabulary');
+    const options = Array.isArray(normalized.options) ? normalized.options : [];
+    const target = String(normalized.answer ?? '').trim().toLowerCase();
+    const answer = typeof normalized.answer === 'number'
+      ? normalized.answer
+      : options.findIndex((option) => String(option).trim().toLowerCase() === target);
+    if (!options.length || answer < 0 || answer >= options.length) {
+      throw new Error(`Vocabulary answer is not present in options: ${normalized.word || 'unknown word'}`);
+    }
+    return { ...normalized, answer, type:'vocabulary' };
+  }
+
   function itemsFor(module) {
     if (!module) return [];
     if (module.kind === 'bridgeGrammar') return (window.S1_BRIDGE_GRAMMAR?.questions || []).map((item) => ({ ...item, type:'quiz' }));
     if (module.kind === 'bridgeReading') return (window.S1_BRIDGE_SKILLS?.readingCloze?.questions || []).map((item) => ({ ...item, type:'quiz' }));
-    if (module.kind === 'bridgeVocabulary') return (window.S1_BRIDGE_SKILLS?.vocabulary?.items || []).map((item) => ({ ...normalizeTuple(item, 'vocabulary'), type:'vocabulary' }));
+    if (module.kind === 'bridgeVocabulary') return (window.S1_BRIDGE_SKILLS?.vocabulary?.items || []).map(normalizeVocabularyItem);
     if (module.kind === 'bridgeListening') return flattenListening(window.S1_BRIDGE_SKILLS?.listening?.scripts || []);
     if (module.kind === 'bridgeWriting') return (window.S1_BRIDGE_WRITING?.writing || []).map((item) => ({ ...item, type:'writing' }));
 
     const data = source(module.source);
     if (module.kind === 'grammar') return ((module.bank ? data[module.bank] : data.grammar)?.questions || []).map((item) => { const normalized = { ...normalizeTuple(item, 'grammar'), type:'quiz' }; return { ...normalized, dseAnalysis: module.id === 's3-varied-grammar-bank' ? data.s3FormalResponseAnalysis?.[normalized.id] : null }; });
-    if (module.kind === 'vocabulary') return (data.vocabulary?.items || []).map((item) => ({ ...normalizeTuple(item, 'vocabulary'), type:'vocabulary' }));
+    if (module.kind === 'vocabulary') return (data.vocabulary?.items || []).map(normalizeVocabularyItem);
     if (module.kind === 'reading') {
       const reading = (module.bank ? data[module.bank] : data.reading) || {};
       if (reading.questions) return reading.questions.map((item) => ({ ...normalizeTuple(item, 'reading'), type:'quiz' }));
@@ -452,7 +465,7 @@
     const prompt = item.type === 'vocabulary' ? (item.prompt || `Which word matches: ${item.definition || item.word}?`) : item.prompt;
     const promptZh = item.type === 'vocabulary' ? (item.zh || '') : item.promptZh;
     const options = item.options || [];
-    const answer = Number(item.answer || 0);
+    const answer = Number(item.answer);
     return `${context ? `<article class="context"><strong>${escape(title || (item.type === 'listening' ? 'Listening script' : 'Read this text'))}</strong>${item.type === 'listening' ? `<button class="secondary" data-say="${escape(context)}">▶ Replay script · 重播內容</button>` : ''}<div>${escape(context)}</div></article>` : (item.type === 'vocabulary' ? `<article class="context"><strong>${escape(item.word)}</strong><span class="zh">${escape(item.zh || '')}</span><div>${escape(item.definition || '')}<br><em>${escape(item.example || '')}</em></div></article>` : '')}
       ${item.format ? `<span class="format-chip">${escape(item.format)}<em>${escape(item.formatZh || '')}</em></span>` : ''}
       <p class="prompt">${bilingualLine(prompt, promptZh)}</p>
@@ -470,7 +483,7 @@
 
   function renderGame(item, module) {
     const options = item.options || [];
-    const answer = Number(item.answer || 0);
+    const answer = Number(item.answer);
     const mission = item.mission || null;
     return `${mission ? `<article class="mission-brief"><div class="mission-head"><span>${escape(mission.chain || 'Micro mission · 微型任務')}</span><b>${escape(mission.step || '')}<em>${escape(mission.stepZh || '')}</em></b></div><h3>${escape(item.title || '')}<span class="zh">${escape(item.titleZh || '')}</span></h3><p>${escape(mission.goal || '')}<span class="zh">${escape(mission.goalZh || '')}</span></p><div class="mission-next"><strong>Next move · 下一步</strong><span>${escape(mission.next || '')}<em>${escape(mission.nextZh || '')}</em></span></div></article>` : ''}${item.phraseBank?.length ? `<article class="phrase-bank"><strong>${escape(item.bankLabel || 'Phrase bank · 片語庫')}</strong><div>${item.phraseBank.map((phrase) => `<span>${escape(phrase)}</span>`).join('')}</div></article>` : ''}
       <p class="prompt">${bilingualLine(item.prompt || 'Choose the best phrase.', item.promptZh || '')}</p>
@@ -551,7 +564,7 @@
     }
     if (state.selected === null) return;
     const answer = item.type === 'dialogue' ? item.checkpoints?.[0]?.answer : item.answer;
-    const correct = Number(answer || 0) === state.selected;
+    const correct = Number(answer) === state.selected;
     state.checked = true;
     mark(currentModule().id, correct);
     recordExam(item, correct);

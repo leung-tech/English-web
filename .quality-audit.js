@@ -280,7 +280,7 @@ expect(!/invokeLLM|generateText|openai|gemini/i.test(publicSource), 'Public lear
 expect(publicSource.includes('Self-review only · 只供自我檢查'), 'Public writing pages must show the local self-review boundary');
 
 const accountSource = fs.readFileSync('account-sync.js', 'utf8');
-expect(accountSource.includes("const allowedSkills = new Set(['reading', 'language', 'listening']);"), 'Account sync must whitelist objective skills only');
+expect(accountSource.includes("const allowedSkills = new Set(['reading', 'language', 'listening', 'paper2', 'paper4', 'oral']);"), 'Account sync must whitelist objective skills only');
 expect(publicSource.includes('if (!item.selfCheck && !item.writingTask)'), 'Practice controller must exclude writing/self-check items from account sync');
 expect(!/data-ai-writing-submit|Submit this writing for AI feedback/i.test(accountSource), 'Account sync must not expose a writing submission action');
 
