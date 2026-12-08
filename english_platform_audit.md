@@ -23,7 +23,7 @@
 | P1–P6 客觀題 | 既有 smoke + 深度 script | PASS | 每級可進入、選答案、核對、回饋、計分 |
 | S1–S3 | smoke + 深度 script | PASS | stage 入口及 scoreable 入口存在；CI 題庫審計通過 |
 | S4–S6 | smoke + 深度 script | PASS | grammar/timed practice、完成及分數結果通過 |
-| RWD screenshots | Chromium `1920x1080`, `768x1024`, `390x844` | PASS | 24 張：每種 viewport 根頁、P1 guest、S1–S6 |
+| RWD screenshots | Chromium `1920x1080`, `768x1024`, `390x844`, `402x874` | PASS | 41 張：四種 viewport 根頁、P1 guest、S1–S6；iPhone 17 另有 P1–P6 逐級截圖 |
 | F5 / refresh | headless flow | PASS | P1–P6 各在初步作答後刷新，頁面仍可正常載入 |
 | 連續快速操作 | automated click sequence | PASS | 連續選擇、核對、下一題流程沒有 JS 例外或卡死 |
 | LocalStorage/cookie tampering | headless flow | PASS（邊界） | 寫入 `role=admin` 後沒有出現老師／管理員 UI；不等同後端 RBAC |
@@ -65,6 +65,8 @@
 3. S1/S2/S3 stage entry 及 S4/S5/S6 stage entry。
 4. 在 localStorage 與 cookie 寫入偽造 `role=admin` 後重新載入，沒有管理員 UI 外露。
 5. Desktop / iPad / iPhone 14 三組 viewport screenshot。
+6. iPhone 17 CSS viewport 模擬 `402x874`：P1–P6 逐級練習頁、S1–S6 stage 頁及帳戶登入／註冊／錯誤提示截圖。
+7. 手機帳戶互動：登入／註冊切換、display name／account type／consent 欄位、密碼顯示／隱藏、短密碼錯誤提示；只使用 `layout-test-invalid@example.invalid` 合成值，沒有建立帳戶。
 
 ## 4. 安全與資料邊界審計
 
@@ -102,7 +104,7 @@
 
 - 本報告：`english_platform_audit.md`
 - 深度測試腳本：`deep-audit-cdp.js`
-- 截圖：`audit-artifacts/screenshots/`，共 24 張（每個 viewport 8 張：root、P1 guest、S1–S3、S4–S6）
+- 截圖：`audit-artifacts/screenshots/`，共 41 張；iPhone 17 資料夾包含 P1–P6 逐級頁面、S1–S6、帳戶表單三個狀態及根頁。
 - Network／瀏覽器觀察：`audit-artifacts/network/browser-observations.json`
 - 完整可下載壓縮檔：`english-platform-audit-artifacts.zip`
 
@@ -113,3 +115,16 @@
 按最後一輪版面要求，已再檢查主頁、S1–S3、S4–S6 及帳戶頁的文字呈現，並完成低風險修正：小屏幕長英文／中文句子加入安全換行；雙語輔助文字維持自然中文斷行；題目標題、session metadata、section heading 的行高在手機版調整；導覽及操作按鈕允許自然換行；帳戶頁加入手機版 panel 內距、操作按鈕全寬排列、表單 16px 字級（避免 iOS 自動放大）及錯誤／私隱提示換行。三個公開練習頁的 mobile CSS cache-busting 已更新至 `mobile2`。
 
 修正後已重新通過完整 `./ci-test.sh` 及三種 viewport 的 headless P1–S6 流程／截圖測試；題庫、答案、計分邏輯沒有改動。
+
+## 9. iPhone 17 與帳戶表單全面檢查（2026-12-08 追加）
+
+本節的 iPhone 17 是 Chromium CSS viewport 模擬（`402×874`），不是實體 iPhone 17。最新深度腳本已將 `iphone17` 加入測試矩陣，並為 P1、P2、P3、P4、P5、P6 各自開啟訪客練習頁後保存完整長頁截圖。畫面檢查結果：沒有發現中英文重疊、水平捲動、標題／按鈕截斷或雙語文字失去換行；所有圖片像素寬度為 402px，長頁高度隨內容自然延伸。
+
+帳戶頁在手機 viewport 通過以下檢查：
+
+- Sign in／Register 同一頁切換正常；註冊模式顯示 display name、account type 及 consent。
+- Password 欄位預設遮蔽；新增的 `Show · 顯示`／`Hide · 隱藏` 按鈕可切換，按鈕不會令 402px 版面水平溢出。
+- 以明確無效的 `.invalid` 電郵及短密碼 `short` 作合成 client/Firebase error flow，錯誤提示可在卡片內完整換行；沒有使用真實帳密，也沒有建立 Firebase 帳戶。
+- 登入、註冊、訪客入口及 P1–P6 主要按鈕點擊流程通過；P1–P6、S1–S6 及篡改 `role=admin` 的深度測試結果均為 PASS。
+
+本次發現並修正一個實際缺口：原帳戶頁沒有 password visibility toggle。現已加入手機友善的雙語切換按鈕，並重新通過 syntax、`git diff --check`、完整 CI 及 CDP 深度測試。

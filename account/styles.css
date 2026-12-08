@@ -23,6 +23,10 @@ h1 span { color:#c66042; }
 .stack { display:grid; gap:14px; }
 .field { display:grid; gap:6px; color:#304852; font-weight:700; font-size:.9rem; }
 .field input, .field select { background:#fff; border:1px solid #aebcc0; border-radius:5px; color:#18252d; min-height:44px; padding:9px 11px; }
+.password-wrap { display:flex; align-items:stretch; gap:8px; min-width:0; }
+.password-wrap input { flex:1 1 auto; min-width:0; }
+.toggle-password { flex:0 0 auto; border:1px solid #8aa0a6; border-radius:5px; background:#fff; color:#164b62; padding:9px 12px; font-size:.88rem; white-space:nowrap; }
+.toggle-password:hover, .toggle-password:focus-visible { background:#eef6f6; border-color:#0d7180; }
 .field input:focus, .field select:focus, button:focus-visible, a:focus-visible { outline:3px solid #e4b460; outline-offset:2px; }
 .help, .fine-print { color:#5e6d73; font-size:.88rem; line-height:1.6; margin:0; overflow-wrap:anywhere; }
 .checkline { display:flex; align-items:flex-start; gap:9px; color:#304852; font-size:.9rem; line-height:1.45; }
@@ -53,6 +57,6 @@ button:disabled { cursor:not-allowed; opacity:.55; }
 .status.pendingDeletion { background:#fbe9e5; color:#8b3528; }
 .admin-empty { color:#5e6d73; padding:12px 0; }
 footer { color:#718086; font-size:.78rem; line-height:1.5; margin-top:34px; }
-@media (max-width:700px) { .page-shell { padding:18px 16px 30px; } .masthead { align-items:flex-start; flex-direction:column; gap:9px; } .brand { line-height:1.35; overflow-wrap:anywhere; } .intro { padding-top:36px; } .intro > p:last-child { line-height:1.75; } .two-column { grid-template-columns:1fr; } .metric-grid { grid-template-columns:1fr; } .account-head { flex-direction:column; } .actions { align-items:stretch; } .actions button { flex:1 1 100%; width:100%; } .panel { padding:20px 16px; } .panel h2 { line-height:1.25; } .checkline { line-height:1.6; } .admin-table { display:block; overflow-x:auto; white-space:nowrap; } }
+@media (max-width:700px) { .page-shell { padding:18px 16px 30px; } .masthead { align-items:flex-start; flex-direction:column; gap:9px; } .brand { line-height:1.35; overflow-wrap:anywhere; } .intro { padding-top:36px; } .intro > p:last-child { line-height:1.75; } .two-column { grid-template-columns:1fr; } .metric-grid { grid-template-columns:1fr; } .account-head { flex-direction:column; } .actions { align-items:stretch; } .actions button { flex:1 1 100%; width:100%; } .panel { padding:20px 16px; } .panel h2 { line-height:1.25; } .checkline { line-height:1.6; } .admin-table { display:block; overflow-x:auto; white-space:nowrap; } .password-wrap { gap:6px; } .toggle-password { padding-left:9px; padding-right:9px; font-size:.82rem; } }
 @media (max-width:380px) { .page-shell { padding-left:12px; padding-right:12px; } .intro { padding-top:28px; } h1 { font-size:2.15rem; line-height:1.02; } .return-link { font-size:.88rem; } }
 @media (prefers-reduced-motion:no-preference) { button { transition:background-color 150ms ease-out, transform 120ms ease-out; } }
