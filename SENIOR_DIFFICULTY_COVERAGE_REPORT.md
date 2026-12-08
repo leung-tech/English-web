@@ -103,4 +103,5 @@
 
 - `node senior-difficulty-source-audit.js`：passed；explicit assignments **48/48**，eligible items **54/54**。
 - `node senior-english-audit.js`：passed；S4–S6 各技能最低題量及 Paper 3／Paper 4／Oral 雙語 difficulty 均通過。
+- `node senior-content-audit.js`：passed；按網站實際一次載入的 extension 2–11，45 個模組、165 個 unique item IDs 逐題通過；Grammar、Reading、Listening、Paper 2、Paper 3、Oral 及 Writing 的雙語欄位、四選一答案、解析／提示及 scaffold 均通過。
 - `./ci-test.sh`：passed；包括品質審計、S1–S3 審計、P1–S6 scoring contract、所有 JavaScript syntax、`git diff --check` 及本地 Chromium smoke test。
