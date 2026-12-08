@@ -36,7 +36,7 @@ The test verifies the public login gate and account-page entry without submittin
 - S1, S2 and S3: choose a reading module with a complete progress result, answer every objective item, and verify the bilingual score summary.
 - S4, S5 and S6: choose the advanced grammar module, start the ten-minute original-practice timer, answer an objective item, and verify the timed score changes from `0 / 10` to `1 / 10`.
 
-The test uses a fresh temporary Chromium profile. It does not send credentials, create or delete Firebase users, write student drafts, upload writing or speaking content, or call an AI service. The page's existing in-memory/local test flow is used only to exercise the public UI.
+The test uses a fresh temporary Chromium profile. It does not send credentials, create or delete Firebase users, write student drafts, upload writing or speaking content, or call an AI service. The page's browser-local progress flow is used only to exercise the public UI; no learner account data is created by the test.
 
 ## Optional diagnostics
 
