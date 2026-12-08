@@ -13,14 +13,14 @@ const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 const http = require('node:http');
 
-const BASE_URL = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173/English-web/';
+const BASE_URL = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173/';
 const CHROMIUM = process.env.CHROMIUM || '/usr/bin/chromium';
 const WAIT_MS = Number(process.env.SMOKE_WAIT_MS || 350);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const fail = (message) => { throw new Error(message); };
 const check = (condition, message) => { if (!condition) fail(message); };
-const pageUrl = (path) => new URL(path, BASE_URL).href;
+const pageUrl = (path) => path === '/' ? BASE_URL : new URL(path.replace(/^\/+/, ''), BASE_URL).href;
 
 function requestJson(url) {
   return new Promise((resolve, reject) => {
