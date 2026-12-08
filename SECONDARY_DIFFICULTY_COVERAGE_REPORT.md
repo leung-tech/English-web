@@ -37,6 +37,21 @@ S1–S3 **需要** difficulty metadata 機制。原有題庫雖然按 S1、S2、
 
 「可識別 ID」包括資料 object 的 `id` 以及舊 tuple 格式第一欄中符合 `s1-*`、`s2-*` 或 `s3-*` 的題目 ID。沒有穩定題目 ID 的純素材、標題、選項及非題目陣列不會被誤當作題目。
 
+## 難度數量分佈
+
+以唯一題目 ID 統計，避免同一題被不同專項模組重複引用：
+
+|學段|Core／Foundation|Developing／Intermediate|Bridge／Advanced|總數|最大與最小差距|
+|---|---:|---:|---:|---:|---:|
+|S1–S3|Core **332（34.8%）**|Developing **361（37.8%）**|Bridge **262（27.4%）**|955|99 題／10.4 個百分點|
+|S4–S6|Foundation **18（33.3%）**|Intermediate **18（33.3%）**|Advanced **18（33.3%）**|54|0 題／0 個百分點|
+
+S4–S6 的 Paper 3、Paper 4 及 Oral 合資格題目是完全平均分布。S1–S3 則屬於**大致均衡但不是嚴格平均**：Developing 比 Core 多 29 題，Bridge 比 Core 少 70 題。這個差距反映目前 S1–S3 題庫的實際內容量，尤其 S3 題庫仍有部分較大型的綜合／銜接素材尚未與 S1、S2 完全同量化；不應單純複製題目來追求表面平均。
+
+現階段建議：保留真實題庫分布，新增內容時優先補充 S3 Bridge 題目，並以內容範疇、題型及答案品質先於數字平衡。CI 會持續報告最大／最小差距，當差距進一步擴大時再作內容規劃。
+
+`node difficulty-distribution-audit.js` 會按唯一 ID 輸出兩個學段的數量、百分比及差距。
+
 ## 實作位置
 
 - `secondary-difficulty-data.js`：資料層 registry 及 object metadata 補全。
