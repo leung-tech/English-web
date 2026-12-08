@@ -37,7 +37,7 @@
   const wordCount = (value) => String(value ?? '').trim().split(/\s+/).filter(Boolean).length;
   const randomize = (items) => [...items].sort(() => Math.random() - 0.5);
   const scope = () => scopeMap[state.grade];
-  const stats = () => safeGet(KEYS.stats, { completed: 0, correct: 0, skills: { read: 0, write: 0, listen: 0, language: 0 } });
+  const stats = () => safeGet(KEYS.stats, { completed: 0, correct: 0, selfChecks: 0, skills: { read: 0, write: 0, listen: 0, language: 0 } });
   const reviewItems = () => safeGet(KEYS.review, []);
   const saveStats = (value) => safeSet(KEYS.stats, value);
   const saveReview = (value) => safeSet(KEYS.review, value);
@@ -1493,11 +1493,17 @@ function showView(name) {
     else correct = normalize(answer) === normalize(item.answer);
     session.results[session.index] = { correct, answer };
     if (session.exam && item.options && !item.selfCheck && !item.writingTask) window.EnglishTimedPractice?.record(session.exam, item.id || `question-${session.index + 1}`, correct);
+    const objective = !item.selfCheck && !item.writingTask;
     const record = stats();
-    record.completed += 1;
-    record.correct += Number(correct);
+    record.selfChecks = Number(record.selfChecks || 0);
+    if (objective) {
+      record.completed += 1;
+      record.correct += Number(correct);
+    } else {
+      record.selfChecks += 1;
+    }
     record.skills ||= { read: 0, write: 0, listen: 0, language: 0 };
-    record.skills[item.route] = (record.skills[item.route] || 0) + 1;
+    if (objective) record.skills[item.route] = (record.skills[item.route] || 0) + 1;
     saveStats(record);
     if (!item.selfCheck && !item.writingTask) {
       window.EnglishTuitionAccount?.recordObjective({
