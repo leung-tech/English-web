@@ -10,14 +10,14 @@ vm.runInContext(fs.readFileSync('senior/senior-data.js', 'utf8'), context, { fil
 vm.runInContext(fs.readFileSync('senior/senior-extension-2.js', 'utf8'), context, { filename: 'senior-extension-2.js' });
 vm.runInContext(fs.readFileSync('senior/senior-extension-3.js', 'utf8'), context, { filename: 'senior-extension-3.js' });
 vm.runInContext(fs.readFileSync('senior/senior-extension-4.js', 'utf8'), context, { filename: 'senior-extension-4.js' });
-for (const file of ['senior/senior-extension-5.js', 'senior/senior-extension-6.js', 'senior/senior-extension-7.js', 'senior/senior-extension-8.js', 'senior/senior-extension-9.js', 'senior/senior-extension-10.js']) {
+for (const file of ['senior/senior-extension-5.js', 'senior/senior-extension-6.js', 'senior/senior-extension-7.js', 'senior/senior-extension-8.js', 'senior/senior-extension-9.js', 'senior/senior-extension-10.js', 'senior/senior-extension-11.js']) {
   vm.runInContext(fs.readFileSync(file, 'utf8'), context, { filename: file });
 }
 const data = context.window.SENIOR_ENGLISH_STUDIO || {};
 const failures = [];
 
 if (!index.includes('Original preparation only — not an official HKDSE paper, marking scheme or score prediction.')) failures.push('missing visible non-official HKDSE boundary');
-if (!index.includes('senior-data.js') || !index.includes('senior-extension-2.js') || !index.includes('senior-extension-3.js') || !index.includes('senior-extension-4.js') || !index.includes('senior.js')) failures.push('senior assets are not loaded');
+if (!index.includes('senior-data.js') || !index.includes('senior-extension-2.js') || !index.includes('senior-extension-3.js') || !index.includes('senior-extension-4.js') || !index.includes('senior-extension-11.js') || !index.includes('senior.js')) failures.push('senior assets are not loaded');
 if (!app.includes('Self-review only · 只供自我檢查') || !app.includes('never uploaded or automatically marked')) failures.push('writing self-review/no-upload boundary is missing');
 if (!app.includes('No automated speaking-quality score')) failures.push('speaking quality boundary is missing');
 if (!app.includes('Guided self-review only')) failures.push('Paper 2 self-review boundary is missing');
@@ -72,6 +72,7 @@ const decisionOral = allOral.filter((item) => Array.isArray(item.options));
 if (!guidedOral.length || !guidedOral.every((item) => item.roleCard && item.rubric && item.selfCheck)) failures.push('oral simulations are missing role card, rubric or self-check');
 if (!decisionOral.length || !decisionOral.every((item) => item.prompt && item.zh && item.context && Array.isArray(item.options) && item.options.length === 4 && Number.isInteger(item.answer) && item.answer >= 0 && item.answer < 4 && item.explanation && item.explanationZh && item.hint)) failures.push('oral decision checks are missing bilingual prompts, four valid options or explanations');
 ['group','individual'].forEach((format) => { if (!allOral.some((item) => item.format === format)) failures.push(`missing oral format: ${format}`); });
+['Foundation','Intermediate','Advanced'].forEach((level) => { if (!allPaper3.some((item) => item.difficulty?.startsWith(level)) || !allOral.some((item) => item.difficulty?.startsWith(level))) failures.push(`missing graduated level: ${level}`); });
 
 console.log(JSON.stringify({ status: failures.length ? 'failed' : 'passed', report, failures }, null, 2));
 process.exitCode = failures.length ? 1 : 0;
