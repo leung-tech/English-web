@@ -11,7 +11,7 @@ let db;
 let registrationInProgress = false;
 
 const escape = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' })[char]);
-const message = (text, type = '') => `<p class="notice ${type}">${text}</p>`;
+const message = (text, type = '') => `<p class="notice ${type}" role="${type === 'error' ? 'alert' : 'status'}" aria-live="${type === 'error' ? 'assertive' : 'polite'}" aria-atomic="true">${text}</p>`;
 const displayError = (error) => {
   const code = String(error?.code || '');
   if (code.includes('email-already-in-use')) return 'This email already has an account. Please sign in. · 此電郵已有帳戶，請登入。';
