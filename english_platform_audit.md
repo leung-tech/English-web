@@ -38,3 +38,15 @@
 首頁、S1–S3 頁面及 S4–S6 頁面原本以 2026-12-08 的 query string 載入共用 `account-sync.js`。帳戶頁的 `app.js` 亦沒有版本 query string。今輪已更新為新的 cache-busting 版本，確保 GitHub Pages 及瀏覽器在發布同步提示修訂後會重新載入最新程式。
 
 這項修訂只涉及 HTML script 引用，沒有改動題目、答案、計分、Firebase 資料邊界或本機寫作／口語保存方式。`node --check`、HTML 引用檢查、`git diff --check`、完整 `./ci-test.sh`、quality audit 及 Gemini workspace isolation audit 均通過。
+
+## 20. 公開部署快取版本維護（2026-12-09）
+
+首頁、S1–S3 頁面及 S4–S6 頁面原本以 2026-12-08 的 query string 載入共用 `account-sync.js`。帳戶頁的 `app.js` 亦沒有版本 query string。今輪已更新為新的 cache-busting 版本，確保 GitHub Pages 及瀏覽器在發布同步提示修訂後會重新載入最新程式。
+
+這項修訂只涉及 HTML script 引用，沒有改動題目、答案、計分、Firebase 資料邊界或本機寫作／口語保存方式。`node --check`、HTML 引用檢查、`git diff --check`、完整 `./ci-test.sh`、quality audit 及 Gemini workspace isolation audit 均通過。
+
+## 21. S4–S6 導覽無障礙及共用樣式快取維護（2026-12-09）
+
+S4–S6 頁面的頂部 `nav` 原本沒有 `aria-label`，屏幕閱讀器未能把它識別為主要導覽。今輪已加入繁體中文主要導覽標籤。P1–P6、S1–S3 及 S4–S6 共用的帳戶同步樣式、限時練習樣式及手機無障礙樣式亦已更新 cache-busting 版本，確保公開部署會載入最新版本。
+
+本輪的無障礙／快取合約、quality audit、Gemini workspace isolation audit、JavaScript syntax、Git whitespace 及完整 `./ci-test.sh` 均通過。browser smoke 覆蓋登入閘門、P1–S6 答題計分及 S4–S6 限時練習；沒有建立帳戶或提交真實密碼。
