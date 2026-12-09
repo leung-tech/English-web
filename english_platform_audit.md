@@ -82,3 +82,9 @@ live-region contract、帳戶 syntax、quality audit、Gemini workspace isolatio
 S1–S3 原本把整個 `main#secondary-app` 設為 `aria-live="polite"`，S4–S6 亦把整個練習 workspace 設為 live region。由於每次轉題、顯示提示或重繪都會更新大量內容，屏幕閱讀器可能重複讀出整個長篇練習。今輪已移除兩個外層 live region，改為在頁面外層加入隱藏但可被輔助技術讀取的 `role="status"`，只公告目前階段、模組及題號；視覺版面及互動流程不變。
 
 已通過 S1–S3、S4–S6 JavaScript syntax、quality audit、Gemini workspace isolation audit、Git whitespace 及完整 `./ci-test.sh`。browser smoke 再次通過登入閘門、P1–S6 答題計分及 S4–S6 限時練習；沒有建立帳戶或提交真實密碼。
+
+## 27. 小學答題回饋及限時計時器公告優化（2026-12-09）
+
+P1–P6 答題頁的 feedback 原本沒有明確的屏幕閱讀器公告語意；限時練習則把整個計時區設為 `aria-live="polite"`，導致倒數每秒更新時可能反覆播報。今輪已為答題 feedback 加入精準的 `role="status"`、`aria-live="polite"` 及 `aria-atomic="true"`，並把 live region 從整個計時區收窄至考試狀態文字。倒數仍會正常顯示，但不再每秒觸發語音公告。
+
+已通過 P1–S6 完整 CI、quality audit、Gemini workspace isolation audit、JavaScript syntax、計分合約、Git whitespace 及 browser smoke。P1–P6、S1–S3、S4–S6 答題與 S4–S6 限時練習全部通過；沒有建立帳戶或提交真實密碼。

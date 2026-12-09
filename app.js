@@ -1384,7 +1384,7 @@ function showView(name) {
       : exam.active
         ? 'Timed test is running. Each checked objective answer is counted once; the timer will submit this session at 00:00. · 限時測驗進行中；每題核對後只計一次，到 00:00 自動結算。'
         : exam.expired ? 'Time is up. This timed session has been submitted. · 時間到，本次限時測驗已結算。' : 'This timed session has been submitted. · 本次限時測驗已交卷。';
-    panel.innerHTML = `<section class="timed-practice-strip" aria-live="polite"><div class="exam-metric"><strong>Exam mode · 考試模式</strong><span>Objective score only · 只計客觀題</span></div><div class="exam-metric"><strong class="exam-time ${timeClass}" data-exam-time>${window.EnglishTimedPractice.format(remaining)}</strong><span>Time remaining · 剩餘時間</span></div><div class="exam-metric"><strong>${summary.correct} / ${summary.total}</strong><span>Score · 分數</span></div><div class="exam-status">${status}</div>${action}</section>`;
+    panel.innerHTML = `<section class="timed-practice-strip"><div class="exam-metric"><strong>Exam mode · 考試模式</strong><span>Objective score only · 只計客觀題</span></div><div class="exam-metric"><strong class="exam-time ${timeClass}" data-exam-time>${window.EnglishTimedPractice.format(remaining)}</strong><span>Time remaining · 剩餘時間</span></div><div class="exam-metric"><strong>${summary.correct} / ${summary.total}</strong><span>Score · 分數</span></div><div class="exam-status" role="status" aria-live="polite" aria-atomic="true">${status}</div>${action}</section>`;
     $('[data-exam-start]')?.addEventListener('click', () => {
       session.drafts = Array(session.questions.length).fill('');
       session.results = Array(session.questions.length).fill(null);
