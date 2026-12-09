@@ -30,3 +30,9 @@ S1–S3 寫作練習的草稿輸入框原本只有 placeholder，沒有正式的
 帳戶表單原本使用 `novalidate`，空白或格式錯誤資料會先送到 Firebase。今輪加入瀏覽器端雙語檢查，會在發出認證請求前檢查電郵格式、密碼是否為空、註冊密碼是否至少 6 個字元、顯示名稱及同意勾選；錯誤訊息會留在同一頁並把焦點移到相關欄位。Firebase Email/Password 認證、密碼規則、帳戶資料範圍及管理員權限沒有改變。
 
 帳戶 JavaScript cache-busting 更新至 `20261209-account4`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習；沒有建立真實測試帳戶或提交學生內容。
+
+## 35. 動態帳戶表單語意關聯優化（2026-12-09）
+
+帳戶登入／註冊表單由 JavaScript 動態切換模式。今輪為目前模式標題及補充說明加入唯一 ID，並以 `aria-labelledby="auth-title"` 及 `aria-describedby="auth-help"` 關聯表單，讓螢幕閱讀器在切換「登入」與「建立帳戶」後能清楚取得正確語境。帳戶驗證、Firebase Email/Password 邊界及資料私隱規則沒有改變。
+
+帳戶 JavaScript cache-busting 更新至 `20261209-account5`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。

@@ -33,8 +33,8 @@ function renderAuth(mode = 'signIn', notice = '') {
   const signIn = mode === 'signIn';
   root.innerHTML = `${notice}${message('Only Email/Password is available. No social sign-in, phone, AI writing feedback or writing upload is used. · 此處只提供電郵／密碼登入；不設社交登入、電話、AI 寫作評語或寫作上載。')}
     <section class="panel two-column">
-      <div><p class="eyebrow">ACCOUNT ACCESS · 帳戶登入</p><h2>${signIn ? 'Sign in · 登入' : 'Create account · 建立帳戶'}</h2><p class="help">${signIn ? 'Use your registered email and password.' : 'Use a parent or student email that can receive account-recovery messages.'}</p></div>
-      <form id="auth-form" class="stack" novalidate>
+      <div><p class="eyebrow">ACCOUNT ACCESS · 帳戶登入</p><h2 id="auth-title">${signIn ? 'Sign in · 登入' : 'Create account · 建立帳戶'}</h2><p class="help" id="auth-help">${signIn ? 'Use your registered email and password.' : 'Use a parent or student email that can receive account-recovery messages.'}</p></div>
+      <form id="auth-form" class="stack" aria-labelledby="auth-title" aria-describedby="auth-help" novalidate>
         ${signIn ? '' : `<label class="field">Display name · 顯示名稱<input name="displayName" maxlength="60" required autocomplete="name"></label><label class="field">Account type · 帳戶類別<select name="accountType"><option value="student">Student · 學生</option><option value="parent">Parent · 家長</option></select></label>`}
         <label class="field">Email · 電郵<input name="email" type="email" required autocomplete="email"></label>
         <label class="field">Password · 密碼<div class="password-wrap"><input id="account-password" name="password" type="password" minlength="6" required aria-describedby="password-help" autocomplete="${signIn ? 'current-password' : 'new-password'}"><button class="toggle-password" data-toggle-password type="button" aria-controls="account-password" aria-label="Show password · 顯示密碼" aria-pressed="false">Show · 顯示</button></div><span class="help" id="password-help">At least 6 characters · 最少 6 個字元</span></label>
