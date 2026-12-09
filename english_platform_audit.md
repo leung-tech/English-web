@@ -76,3 +76,9 @@ S4–S6 頁面的頂部 `nav` 原本沒有 `aria-label`，屏幕閱讀器未能�
 帳戶頁外層 `#app` 原本設有 `aria-live="polite"`，而登入錯誤及狀態提示本身已設有獨立的 `alert/status` live region。兩層可能令屏幕閱讀器重複讀出整個動態表單。今輪已移除外層 live region，只保留提示元件本身的精準公告，讓錯誤以 assertive、一般狀態以 polite 方式讀出一次。
 
 live-region contract、帳戶 syntax、quality audit、Gemini workspace isolation audit、完整 `./ci-test.sh` 及 Git whitespace 檢查全部通過。browser smoke 覆蓋 P1–S6 答題計分及限時練習，沒有建立帳戶或提交真實密碼。
+
+## 26. 中學頁面 live region 公告範圍收窄（2026-12-09）
+
+S1–S3 原本把整個 `main#secondary-app` 設為 `aria-live="polite"`，S4–S6 亦把整個練習 workspace 設為 live region。由於每次轉題、顯示提示或重繪都會更新大量內容，屏幕閱讀器可能重複讀出整個長篇練習。今輪已移除兩個外層 live region，改為在頁面外層加入隱藏但可被輔助技術讀取的 `role="status"`，只公告目前階段、模組及題號；視覺版面及互動流程不變。
+
+已通過 S1–S3、S4–S6 JavaScript syntax、quality audit、Gemini workspace isolation audit、Git whitespace 及完整 `./ci-test.sh`。browser smoke 再次通過登入閘門、P1–S6 答題計分及 S4–S6 限時練習；沒有建立帳戶或提交真實密碼。

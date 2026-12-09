@@ -187,7 +187,13 @@
     else $('#task-area').innerHTML = renderQuiz(item,current);
     bindTaskEvents();
   }
-  function render() { renderStageNav(); renderSkillNav(); renderProgress(); renderPathway(); renderModuleNav(); renderTask(); bindNavEvents(); }
+  function render() {
+    renderStageNav(); renderSkillNav(); renderProgress(); renderPathway(); renderModuleNav(); renderTask(); bindNavEvents();
+    const current = module();
+    const item = task();
+    const status = $('#senior-status');
+    if (status && current && item) status.textContent = `${stage()?.label || state.stage} · ${current.title} · Question ${state.index + 1} of ${current.items.length}`;
+  }
   function saveAccountReturn() {
     try { sessionStorage.setItem(accountReturnKey, JSON.stringify(state)); } catch { /* Account access must never interrupt practice. */ }
   }

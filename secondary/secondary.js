@@ -636,7 +636,15 @@
     root.querySelectorAll('[data-record-writing]').forEach((button) => button.addEventListener('click', () => { const count = ($('#draft')?.value || '').trim().split(/\s+/).filter(Boolean).length; const target = Number(button.dataset.recordWriting); const box = document.createElement('div'); box.className = `feedback ${count >= target ? 'good' : 'bad'}`; box.innerHTML = count >= target ? '<strong>✓ Completion recorded locally.</strong><br>Keep checking your evidence, organisation and accuracy.' : `<strong>Keep writing.</strong><br>You have ${count} words. Aim for at least ${target}.`; button.closest('.task-board').appendChild(box); if (count >= target) mark(currentModule().id, true, false); }));
   }
 
-  function render() { root.innerHTML = renderShell(); bind(); }
+  function render() {
+    root.innerHTML = renderShell();
+    const current = currentModule();
+    const items = itemsFor(current);
+    const stageLabel = stageList.find((entry) => entry.id === state.stage);
+    const status = document.querySelector('#secondary-status');
+    if (status && current && stageLabel) status.textContent = `${stageLabel.code} ${stageLabel.title} · ${current.title} · Question ${state.index + 1} of ${items.length}`;
+    bind();
+  }
   function saveAccountReturn() {
     try { sessionStorage.setItem(accountReturnKey, JSON.stringify(state)); } catch { /* Account access must never interrupt practice. */ }
   }
