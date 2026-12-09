@@ -66,9 +66,9 @@
     if (!notices.length) return;
     const user = await currentUser();
     const content = isGuest()
-      ? '<strong>Guest practice · 訪客練習</strong><span>You can practise now. Results are not stored in an account or this browser. Sign in when you want private objective-progress records. · 你可即時練習；結果不會儲存在帳戶或此瀏覽器。需要保存客觀題進度時才登入。</span>'
+      ? '<strong>Guest practice · 訪客練習</strong><span>You can practise now. Practice progress and drafts may stay in this browser; nothing is stored in an account until you sign in. · 你可即時練習；練習進度及草稿可能留在此瀏覽器；登入後才會保存到私人帳戶。</span>'
       : user
-        ? '<strong>Private account connected · 已連接私人帳戶</strong><span>Checked objective reading, language, listening, Paper 2, Paper 4 and oral decision results can be saved privately; writing drafts and speaking plans stay local. · 已核對的閱讀、語言運用、聆聽、卷二、卷四及口語選擇題結果可保存到私人帳戶；寫作草稿及口語計劃只留本機。</span>'
+        ? '<strong>Private account connected · 已連接私人帳戶</strong><span>Practice progress and drafts may stay in this browser. Checked objective reading, language, listening, Paper 2, Paper 4 and oral decision results can also be saved privately; writing drafts and speaking plans are never uploaded. · 練習進度及草稿可能留在此瀏覽器；已核對的閱讀、語言運用、聆聽、卷二、卷四及口語選擇題結果亦可保存到私人帳戶；寫作草稿及口語計劃不會上載。</span>'
         : `<strong>Choose how to start · 選擇開始方式</strong><span><a href="${accountUrl()}">Sign in / register · 登入／註冊</a> to save objective progress, or <a href="?guest=1">continue as guest · 不登入直接練習</a>. · 登入後才會保存客觀題進度；也可不登入直接練習。</span>`;
     notices.forEach((notice) => { notice.innerHTML = content; });
   }
