@@ -1197,7 +1197,8 @@ function showView(name) {
     ];
     if (!tabs.some((tab) => tab.id === state.studyTab)) state.studyTab = 'mistakes';
     $('#writing-study-tabs').innerHTML = tabs.map((tab) => `<button class="study-tab ${state.studyTab === tab.id ? 'active' : ''}" data-study-tab="${tab.id}">${tab.en} · ${tab.zh}</button>`).join('');
-    const tryBox = `<section class="study-try"><strong>Try it yourself · 試一試</strong><span>${escape(support.task)}<br>${escape(support.taskZh)}</span><textarea aria-label="Writing practice response" placeholder="Write your own sentence here · 在此寫下自己的句子"></textarea></section>`;
+    const tryId = `study-response-${String(selected.id).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+    const tryBox = `<section class="study-try"><strong>Try it yourself · 試一試</strong><span id="${tryId}-task">${escape(support.task)}<br>${escape(support.taskZh)}</span><label class="study-try-label" for="${tryId}">Your practice response · 你的練習回應</label><textarea id="${tryId}" aria-describedby="${tryId}-task" placeholder="Write your own sentence here · 在此寫下自己的句子"></textarea></section>`;
     let content = '';
     if (state.studyTab === 'mistakes') {
       content = `<div class="mistake-grid">${support.mistakes.map((item) => `<article class="mistake-card"><div class="mistake-lines"><div class="mistake-line bad"><small>COMMON ERROR · 常見錯誤</small>${escape(item.bad)}</div><div class="mistake-line better"><small>BETTER VERSION · 較佳寫法</small>${escape(item.better)}</div></div><p class="mistake-tip">${escape(item.tip)}<small>${escape(item.tipZh)}</small></p></article>`).join('')}</div>${tryBox}`;
@@ -1433,7 +1434,7 @@ function showView(name) {
     const mockWritingPlan = item.writingTask ? `<section class="writing-guide"><strong>Plan before you write · 先規劃再寫</strong><p>${item.writingTask.plan.map(([label, detail]) => `<b>${escape(label)}</b><br>${escape(detail)}`).join('<br><br>')}</p></section>` : '';
     let response = '';
     if (item.writingTask) {
-      response = `${mockWritingPlan}<label class="answer-label" for="answer-field">Writing response · 英文寫作回應</label><textarea class="answer-field" id="answer-field" rows="10" placeholder="Write your English response here... · 在此寫下你的英文答案" style="padding:12px;resize:vertical">${escape(session.drafts[session.index] || '')}</textarea><p class="question-zh">Target: ${escape(item.writingTask.target)} · 目標篇幅；at least ${item.writingTask.minWords} words are needed to complete this self-check. · 最少 ${item.writingTask.minWords} 字才可完成自我檢查。</p>`;
+      response = `${mockWritingPlan}<label class="answer-label" for="answer-field">Writing response · 英文寫作回應</label><textarea class="answer-field" id="answer-field" rows="10" aria-describedby="answer-guidance" placeholder="Write your English response here... · 在此寫下你的英文答案" style="padding:12px;resize:vertical">${escape(session.drafts[session.index] || '')}</textarea><p class="question-zh" id="answer-guidance">Target: ${escape(item.writingTask.target)} · 目標篇幅；at least ${item.writingTask.minWords} words are needed to complete this self-check. · 最少 ${item.writingTask.minWords} 字才可完成自我檢查。</p>`;
     } else if (item.selfCheck) {
       response = `<label class="choice ${session.drafts[session.index] === 'confirmed' ? 'selected' : ''}" for="self-check"><input id="self-check" type="checkbox" ${session.drafts[session.index] === 'confirmed' ? 'checked' : ''} style="accent-color:#214d7a;width:17px;height:17px"><span>${escape(item.selfCheck)}</span></label>`;
     } else if (item.options) {
