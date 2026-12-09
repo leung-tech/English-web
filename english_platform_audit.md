@@ -42,3 +42,9 @@ S1–S3 寫作練習的草稿輸入框原本只有 placeholder，沒有正式的
 登入／註冊送出後，提交按鈕原本只會 disabled，低速網絡或螢幕閱讀器使用者未必知道系統正在處理。今輪加入表單 `aria-busy="true"`、提交按鈕 `aria-disabled="true"`，並在處理期間顯示雙語的「Signing in…／登入中…」或「Creating account…／建立帳戶中…」。原有 disabled 防止重複提交，Firebase 認證及資料私隱邊界沒有改變。
 
 帳戶 JavaScript cache-busting 更新至 `20261209-account6`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
+
+## 37. 手機電郵輸入體驗優化（2026-12-09）
+
+帳戶電郵欄位加入 `inputmode="email"`，令手機較容易顯示適合輸入電郵的鍵盤；同時加入 `autocapitalize="none"` 及 `spellcheck="false"`，避免電郵被自動大寫或拼字修正。欄位仍使用原有 HTML email validity、本機雙語驗證及 Firebase Email/Password 認證，沒有改變帳戶資料邊界。
+
+帳戶 JavaScript cache-busting 更新至 `20261209-account7`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
