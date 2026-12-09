@@ -559,7 +559,7 @@
       <div class="feedback">Speak, adapt one detail, then self-check your completion. No automated speech-quality score is given.<span class="zh">先說一遍，再自行改動一個細節；本頁不會自動評核口語質素。</span></div>`;
   }
 
-  function renderDialogue(item) {
+  function renderDialogue(item, module) {
     const lines = item.lines || item.dialogue || [];
     const checkpoint = item.checkpoints?.[0] || item.questions?.[0] || {};
     const cleanLines = lines.map((line) => Array.isArray(line) ? { speaker:line[0], text:line[1] } : (typeof line === 'string' ? { speaker:'', text:line } : line));
