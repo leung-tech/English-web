@@ -60,3 +60,9 @@ S1–S3 寫作練習的草稿輸入框原本只有 placeholder，沒有正式的
 電郵欄位已設定 `enterkeyhint="next"`，今輪進一步加入 Enter 鍵處理：使用者在電郵欄按下 Enter 時，焦點會移到密碼欄而不會提前送出表單；密碼欄仍可使用 `enterkeyhint="go"` 完成登入／註冊。這改善了手機鍵盤流程，同時保留原有本機驗證、重複提交防護及 Firebase Email/Password 邏輯。
 
 帳戶 JavaScript cache-busting 更新至 `20261209-account9`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
+
+## 40. 認證錯誤重試體驗及敏感資料保護（2026-12-09）
+
+Firebase 登入／註冊失敗後，帳戶頁會保留已輸入的電郵；註冊失敗時亦保留顯示名稱及帳戶類別，避免使用者重新輸入非敏感資料。密碼不會被寫回或保存，頁面會清空密碼欄並把焦點放回密碼欄，方便即時修正並降低敏感資料殘留風險。
+
+帳戶 JavaScript cache-busting 更新至 `20261209-account10`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。

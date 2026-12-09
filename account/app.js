@@ -91,7 +91,18 @@ function renderAuth(mode = 'signIn', notice = '') {
         await setDoc(doc(db, 'preferences', result.user.uid), { primaryStage: 'P1', updatedAt: serverTimestamp() });
         await showAccount(result.user);
       }
-    } catch (error) { renderAuth(signIn ? 'signIn' : 'register', message(displayError(error), 'error')); }
+    } catch (error) {
+      const displayName = String(form.get('displayName') || '').trim();
+      const accountType = String(form.get('accountType') || 'student');
+      renderAuth(signIn ? 'signIn' : 'register', message(displayError(error), 'error'));
+      const retryForm = document.querySelector('#auth-form');
+      retryForm.querySelector('input[name="email"]').value = email;
+      if (!signIn) {
+        retryForm.querySelector('input[name="displayName"]').value = displayName;
+        retryForm.querySelector('select[name="accountType"]').value = accountType;
+      }
+      retryForm.querySelector('input[name="password"]').focus();
+    }
     finally { registrationInProgress = false; button.disabled = false; }
   };
 }
