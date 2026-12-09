@@ -130,3 +130,11 @@
 本次發現並修正一個實際缺口：原帳戶頁沒有 password visibility toggle。現已加入手機友善的雙語切換按鈕，並重新通過 syntax、`git diff --check`、完整 CI 及 CDP 深度測試。
 
 公開版本最後驗證於 `https://leung-tech.github.io/English-web/` 執行，HTTP 回應為 200。公開 CDP smoke test 使用四組 viewport（Desktop、iPad、iPhone 14、iPhone 17 CSS viewport），P1–P6 作答流程、S1–S3 入口、S4–S6 入口、訪客登入閘門及偽造 `role=admin` 邊界檢查全部通過。測試沒有使用真實帳戶、真實密碼或上載內容。
+
+## 10. 逐題逐範疇複核（2026-12-09）
+
+已重新執行完整 `./ci-test.sh`，並逐項核對每級題庫的必填欄位、選項數量及唯一性、答案索引範圍、解析、中文解析、提示、穩定 ID、difficulty metadata 和互動資料連接。P1–P6 的小學及共用 quality audit、P1–S6 scoring contract、瀏覽器作答與計分流程全部通過，沒有發現需要修改的題目、選項、正解或解析。
+
+S1–S3 重新核對 990 個 identifiable IDs，S1 有 332 題、S2 有 361 題、S3 有 297 題，difficulty coverage 為 100%。複核範圍包括 grammar、vocabulary、reading、cloze、listening、writing、speaking、dialogue、grammar games、reading reasoning、句式重組及課程對齊內容。
+
+S4–S6 重新核對 45 個 modules 及 165 個 unique IDs。每級的 Grammar 10、Reading 15、Writing 2、Paper 2 4、Paper 3 8、Listening 6、Oral 10 均通過；Foundation、Intermediate、Advanced difficulty distribution 各 18 題，eligible items 的 difficulty coverage 為 100%。本次複核沒有發現需修正的內容，因此沒有改動題庫答案或解析。
