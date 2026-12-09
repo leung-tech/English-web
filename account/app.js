@@ -45,6 +45,10 @@ function renderAuth(mode = 'signIn', notice = '') {
   document.querySelector('#change-mode').onclick = () => renderAuth(signIn ? 'register' : 'signIn');
   const passwordInput = document.querySelector('input[name="password"]');
   const passwordToggle = document.querySelector('[data-toggle-password]');
+  const emailInput = document.querySelector('input[name="email"]');
+  emailInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); passwordInput.focus(); }
+  });
   passwordToggle.onclick = () => {
     const visible = passwordInput.type === 'text';
     passwordInput.type = visible ? 'password' : 'text';

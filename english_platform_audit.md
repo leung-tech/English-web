@@ -54,3 +54,9 @@ S1–S3 寫作練習的草稿輸入框原本只有 placeholder，沒有正式的
 為補充提交期間的 `aria-busy` 狀態，帳戶表單加入獨立的 `role="status"`、雙語 `aria-live="polite"` 進度訊息；登入／註冊開始時會顯示「Signing in…／正在登入…」或「Creating account…／正在建立帳戶…」，讓螢幕閱讀器能更可靠地得知操作正在處理。電郵欄位使用 `enterkeyhint="next"`，密碼欄位使用 `enterkeyhint="go"`，改善手機鍵盤的下一步／提交提示。
 
 帳戶 JavaScript cache-busting 更新至 `20261209-account8`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
+
+## 39. 手機電郵 Next 鍵焦點流程優化（2026-12-09）
+
+電郵欄位已設定 `enterkeyhint="next"`，今輪進一步加入 Enter 鍵處理：使用者在電郵欄按下 Enter 時，焦點會移到密碼欄而不會提前送出表單；密碼欄仍可使用 `enterkeyhint="go"` 完成登入／註冊。這改善了手機鍵盤流程，同時保留原有本機驗證、重複提交防護及 Firebase Email/Password 邏輯。
+
+帳戶 JavaScript cache-busting 更新至 `20261209-account9`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
