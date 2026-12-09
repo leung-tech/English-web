@@ -31,3 +31,10 @@
 程式檢查發現首頁及 `account-sync.js` 的訪客提示仍寫成「結果不會儲存在此瀏覽器」，但 P1–P6 會在本機保存統計、錯題溫習清單及初小學習追蹤；S1–S6 亦會保存本機進度及草稿。今輪已改為清楚說明訪客練習的進度及草稿可能留在瀏覽器，登入後才會保存到私人帳戶；已登入提示亦明確指出客觀題結果可同步，而寫作及口語內容不會上載。
 
 首頁進度卡已改為「Browser + account」，Review 頁亦改為說明本機溫習清單與帳戶歷史的分別。`STORAGE_COPY_CONTRACT`、JavaScript syntax、Git whitespace、完整 `./ci-test.sh` 及 `deep-audit-cdp.js` 全部通過。測試涵蓋 desktop、iPad、iPhone 14 及 iPhone 17 CSS viewport，沒有建立帳戶或提交真實密碼。
+
+
+## 20. 公開部署快取版本維護（2026-12-09）
+
+首頁、S1–S3 頁面及 S4–S6 頁面原本以 2026-12-08 的 query string 載入共用 `account-sync.js`。帳戶頁的 `app.js` 亦沒有版本 query string。今輪已更新為新的 cache-busting 版本，確保 GitHub Pages 及瀏覽器在發布同步提示修訂後會重新載入最新程式。
+
+這項修訂只涉及 HTML script 引用，沒有改動題目、答案、計分、Firebase 資料邊界或本機寫作／口語保存方式。`node --check`、HTML 引用檢查、`git diff --check`、完整 `./ci-test.sh`、quality audit 及 Gemini workspace isolation audit 均通過。
