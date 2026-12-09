@@ -5,3 +5,10 @@
 S1–S3 寫作練習的草稿輸入框原本只有 placeholder，沒有正式的輸入標籤。今輪已加入雙語 `<label>`，並以 `aria-describedby` 關聯字數目標資訊，讓屏幕閱讀器及鍵盤使用者能清楚知道輸入用途和作答要求。同步更新 secondary JavaScript 及 CSS cache-busting 版本，確保 GitHub Pages 載入最新標籤和樣式。
 
 已通過草稿標籤合約、JavaScript syntax、Git whitespace、quality audit、Gemini workspace isolation audit、計分合約、difficulty distribution 及完整 `./ci-test.sh`。瀏覽器煙霧測試涵蓋登入閘門、P1–S6 答題計分及 S4–S6 限時練習；沒有建立帳戶或提交真實密碼。
+
+
+## 31. P1–P6 作答欄位可辨識性優化（2026-12-09）
+
+主頁 P1–P6 的寫作、造句及短答輸入欄位原本主要依靠 placeholder 或 `aria-label`。今輪加入可見的雙語 `<label>`，分別標示英文寫作回應、英文句子回應及英文作答，並為主頁 JavaScript 更新 cache-busting 版本至 `20261209-a11y3`。這項修訂只改善欄位辨識和鍵盤／屏幕閱讀器操作，沒有改動題目答案、計分、草稿保存或帳戶同步邏輯。
+
+修訂後通過 P1–S6 完整 CI：JavaScript syntax、Git whitespace、P1–P6／S1–S3／S4–S6 題庫 quality audit、difficulty coverage、計分合約及瀏覽器煙霧測試均通過。煙霧測試確認 P1–P6、S1–S3 答題及 S4–S6 限時練習仍能正常完成和計分，沒有建立真實帳戶或上載學生內容。

@@ -1433,15 +1433,15 @@ function showView(name) {
     const mockWritingPlan = item.writingTask ? `<section class="writing-guide"><strong>Plan before you write · 先規劃再寫</strong><p>${item.writingTask.plan.map(([label, detail]) => `<b>${escape(label)}</b><br>${escape(detail)}`).join('<br><br>')}</p></section>` : '';
     let response = '';
     if (item.writingTask) {
-      response = `${mockWritingPlan}<textarea class="answer-field" id="answer-field" rows="10" placeholder="Write your English response here... · 在此寫下你的英文答案" style="padding:12px;resize:vertical">${escape(session.drafts[session.index] || '')}</textarea><p class="question-zh">Target: ${escape(item.writingTask.target)} · 目標篇幅；at least ${item.writingTask.minWords} words are needed to complete this self-check. · 最少 ${item.writingTask.minWords} 字才可完成自我檢查。</p>`;
+      response = `${mockWritingPlan}<label class="answer-label" for="answer-field">Writing response · 英文寫作回應</label><textarea class="answer-field" id="answer-field" rows="10" placeholder="Write your English response here... · 在此寫下你的英文答案" style="padding:12px;resize:vertical">${escape(session.drafts[session.index] || '')}</textarea><p class="question-zh">Target: ${escape(item.writingTask.target)} · 目標篇幅；at least ${item.writingTask.minWords} words are needed to complete this self-check. · 最少 ${item.writingTask.minWords} 字才可完成自我檢查。</p>`;
     } else if (item.selfCheck) {
       response = `<label class="choice ${session.drafts[session.index] === 'confirmed' ? 'selected' : ''}" for="self-check"><input id="self-check" type="checkbox" ${session.drafts[session.index] === 'confirmed' ? 'checked' : ''} style="accent-color:#214d7a;width:17px;height:17px"><span>${escape(item.selfCheck)}</span></label>`;
     } else if (item.options) {
       response = `<div class="choices">${item.options.map((choice, index) => `<button class="choice ${session.drafts[session.index] === String(index) ? 'selected' : ''}" data-choice="${index}"><i class="choice-token">${String.fromCharCode(65 + index)}</i><span>${escape(choice)}</span></button>`).join('')}</div>`;
     } else if (item.multiline) {
-      response = `<textarea class="answer-field" id="answer-field" rows="5" placeholder="Write your English sentences here..." style="padding:12px;resize:vertical">${escape(session.drafts[session.index] || '')}</textarea>`;
+      response = `<label class="answer-label" for="answer-field">Sentence response · 英文句子回應</label><textarea class="answer-field" id="answer-field" rows="5" placeholder="Write your English sentences here..." style="padding:12px;resize:vertical">${escape(session.drafts[session.index] || '')}</textarea>`;
     } else {
-      response = `<input class="answer-field" id="answer-field" autocomplete="off" inputmode="text" placeholder="Write your answer in English" value="${escape(session.drafts[session.index] || '')}">`;
+      response = `<label class="answer-label" for="answer-field">Answer · 英文作答</label><input class="answer-field" id="answer-field" autocomplete="off" inputmode="text" placeholder="Write your answer in English" value="${escape(session.drafts[session.index] || '')}">`;
     }
 
     const modelAnalysis = currentResult && item.advancedAnalysis ? `<section class="reading-analysis"><p class="eyebrow">MODEL ANALYSIS · 範例解析</p><article><strong>Find the clue · 找出線索</strong><p>${escape(item.advancedAnalysis.clue)}</p></article><article><strong>Model answer · 範例答案</strong><p>${escape(item.advancedAnalysis.model)}</p></article><article><strong>Why it works · 解題原因</strong><p>${escape(item.advancedAnalysis.why)}</p></article></section>` : '';
