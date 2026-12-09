@@ -18,3 +18,9 @@ S1–S3 寫作練習的草稿輸入框原本只有 placeholder，沒有正式的
 小學範文學習區的「Try it yourself」輸入框原本只有 `aria-label`。今輪為每個範文練習建立由範文 ID 產生的唯一欄位 ID，加入可見雙語 `<label>`，並以 `aria-describedby` 關聯題目提示。主頁 P1–P6 長篇寫作輸入框亦已將最低字數說明與欄位直接關聯，學生和屏幕閱讀器可以同時取得輸入用途及字數要求。
 
 修訂只涉及介面可及性、欄位標籤和 cache-busting 版本 `app.js?v=20261209-a11y4`，沒有改動題庫、答案、計分、草稿保存或帳戶同步。完整 CI 已通過，包括 P1–S6 題庫及 difficulty audit、計分合約、JavaScript syntax、Git whitespace、瀏覽器煙霧測試和 S4–S6 限時練習。
+
+## 33. 帳戶密碼欄位可及性優化（2026-12-09）
+
+帳戶頁面的密碼輸入框今輪加入固定欄位 ID，並以 `aria-describedby` 關聯「最少 6 個字元」提示；顯示／隱藏密碼按鈕加入 `aria-controls` 和會隨狀態更新的雙語 `aria-label`。這讓鍵盤及屏幕閱讀器使用者可以知道按鈕控制哪個欄位，以及目前會執行顯示還是隱藏操作。
+
+修訂沒有改動 Firebase Email/Password 認證、密碼長度規則、帳戶資料範圍或管理員權限。帳戶 JavaScript cache-busting 更新至 `20261209-account3`；深度 CDP 審計的 Desktop、iPad、iPhone 14 及 iPhone 17 CSS viewport、P1–S6 入口和管理員界線均通過，完整 CI 亦以 exit code 0 通過。

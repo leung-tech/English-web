@@ -37,7 +37,7 @@ function renderAuth(mode = 'signIn', notice = '') {
       <form id="auth-form" class="stack" novalidate>
         ${signIn ? '' : `<label class="field">Display name · 顯示名稱<input name="displayName" maxlength="60" required autocomplete="name"></label><label class="field">Account type · 帳戶類別<select name="accountType"><option value="student">Student · 學生</option><option value="parent">Parent · 家長</option></select></label>`}
         <label class="field">Email · 電郵<input name="email" type="email" required autocomplete="email"></label>
-        <label class="field">Password · 密碼<div class="password-wrap"><input name="password" type="password" minlength="6" required autocomplete="${signIn ? 'current-password' : 'new-password'}"><button class="toggle-password" data-toggle-password type="button" aria-pressed="false">Show · 顯示</button></div><span class="help">At least 6 characters · 最少 6 個字元</span></label>
+        <label class="field">Password · 密碼<div class="password-wrap"><input id="account-password" name="password" type="password" minlength="6" required aria-describedby="password-help" autocomplete="${signIn ? 'current-password' : 'new-password'}"><button class="toggle-password" data-toggle-password type="button" aria-controls="account-password" aria-label="Show password · 顯示密碼" aria-pressed="false">Show · 顯示</button></div><span class="help" id="password-help">At least 6 characters · 最少 6 個字元</span></label>
         ${signIn ? '' : `<label class="checkline"><input name="consent" type="checkbox" required><span>I understand that only checked objective practice results are stored. Writing and speaking drafts are not uploaded, stored or automatically marked. · 我明白只會儲存已核對的客觀練習結果；寫作及口語草稿不會上載、儲存或自動評核。</span></label>`}
         <div class="actions"><button class="primary" type="submit">${signIn ? 'Sign in · 登入' : 'Create account · 建立帳戶'}</button><button class="secondary" id="change-mode" type="button">${signIn ? 'New here? Register · 註冊' : 'Already registered? Sign in · 登入'}</button></div>
       </form>
@@ -49,6 +49,7 @@ function renderAuth(mode = 'signIn', notice = '') {
     const visible = passwordInput.type === 'text';
     passwordInput.type = visible ? 'password' : 'text';
     passwordToggle.setAttribute('aria-pressed', String(!visible));
+    passwordToggle.setAttribute('aria-label', visible ? 'Show password · 顯示密碼' : 'Hide password · 隱藏密碼');
     passwordToggle.textContent = visible ? 'Show · 顯示' : 'Hide · 隱藏';
   };
   document.querySelector('#auth-form').onsubmit = async (event) => {
