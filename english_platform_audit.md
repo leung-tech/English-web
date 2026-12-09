@@ -128,3 +128,5 @@
 - 登入、註冊、訪客入口及 P1–P6 主要按鈕點擊流程通過；P1–P6、S1–S6 及篡改 `role=admin` 的深度測試結果均為 PASS。
 
 本次發現並修正一個實際缺口：原帳戶頁沒有 password visibility toggle。現已加入手機友善的雙語切換按鈕，並重新通過 syntax、`git diff --check`、完整 CI 及 CDP 深度測試。
+
+公開版本最後驗證於 `https://leung-tech.github.io/English-web/` 執行，HTTP 回應為 200。公開 CDP smoke test 使用四組 viewport（Desktop、iPad、iPhone 14、iPhone 17 CSS viewport），P1–P6 作答流程、S1–S3 入口、S4–S6 入口、訪客登入閘門及偽造 `role=admin` 邊界檢查全部通過。測試沒有使用真實帳戶、真實密碼或上載內容。
