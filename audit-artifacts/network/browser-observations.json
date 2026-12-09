@@ -18,7 +18,7 @@
       "http://127.0.0.1:4173/p1-p4-grammar-focus-extension.js?v=20260826-primaryaudit1",
       "http://127.0.0.1:4173/timed-practice.js?v=20260826-timed2",
       "http://127.0.0.1:4173/app.js?v=20261208-fix1",
-      "http://127.0.0.1:4173/account-sync.js?v=20261208-fix1"
+      "http://127.0.0.1:4173/account-sync.js?v=20261209-storagecopy1"
     ],
     "body": 2047,
     "html": true

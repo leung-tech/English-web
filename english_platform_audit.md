@@ -68,3 +68,9 @@ S4–S6 頁面的頂部 `nav` 原本沒有 `aria-label`，屏幕閱讀器未能�
 帳戶頁的登入失敗、註冊提示、帳戶暫停提示及起始年級保存結果會動態更新畫面，但原本沒有 `role` 及明確的 live-region 語意。今輪已把錯誤訊息標記為 `role="alert"` 及 `aria-live="assertive"`，一般狀態訊息標記為 `role="status"` 及 `aria-live="polite"`，並加入 `aria-atomic="true"`，讓屏幕閱讀器能完整讀出雙語提示。
 
 帳戶 `app.js` cache-busting 版本已更新。`node --check`、帳戶無障礙合約、quality audit、Gemini workspace isolation audit、完整 `./ci-test.sh` 及 Git whitespace 檢查全部通過；browser smoke 沒有建立帳戶或提交真實密碼。
+
+## 23. 帳戶手機觸控尺寸及高中頁主題色（2026-12-09）
+
+帳戶頁按鈕原本設定為最少 42px 高，低於本網站手機互動採用的 44px 觸控基準。今輪已提升至 44px，登入、註冊、顯示／隱藏密碼、保存年級及帳戶管理按鈕均沿用同一尺寸。S4–S6 頁原本沒有手機瀏覽器 `theme-color`，已補上深藍色主題色，令流動裝置瀏覽器外框與高中頁視覺一致。
+
+帳戶樣式表已加入 cache-busting 版本。手機／metadata contract、JavaScript syntax、quality audit、Gemini workspace isolation audit、完整 `./ci-test.sh` 及 Git whitespace 檢查全部通過。`deep-audit-cdp.js` 亦通過 desktop、iPad、iPhone 14 及 iPhone 17 CSS viewport。
