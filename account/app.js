@@ -71,7 +71,10 @@ function renderAuth(mode = 'signIn', notice = '') {
     if (!signIn && password.length < 6) { showLocalError('Use at least 6 characters for your password. · 密碼最少需要 6 個字元。', passwordInput); return; }
     if (!signIn && !String(form.get('displayName') || '').trim()) { showLocalError('Please enter a display name. · 請輸入顯示名稱。', displayNameInput); return; }
     if (!signIn && !form.get('consent')) { showLocalError('Please tick the account notice before creating an account. · 建立帳戶前請先勾選帳戶提示。', event.currentTarget.querySelector('input[name="consent"]')); return; }
+    event.currentTarget.setAttribute('aria-busy', 'true');
     button.disabled = true;
+    button.setAttribute('aria-disabled', 'true');
+    button.textContent = signIn ? 'Signing in… · 登入中…' : 'Creating account… · 建立帳戶中…';
     try {
       if (signIn) await signInWithEmailAndPassword(auth, email, password);
       else {

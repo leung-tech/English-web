@@ -36,3 +36,9 @@ S1–S3 寫作練習的草稿輸入框原本只有 placeholder，沒有正式的
 帳戶登入／註冊表單由 JavaScript 動態切換模式。今輪為目前模式標題及補充說明加入唯一 ID，並以 `aria-labelledby="auth-title"` 及 `aria-describedby="auth-help"` 關聯表單，讓螢幕閱讀器在切換「登入」與「建立帳戶」後能清楚取得正確語境。帳戶驗證、Firebase Email/Password 邊界及資料私隱規則沒有改變。
 
 帳戶 JavaScript cache-busting 更新至 `20261209-account5`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
+
+## 36. 帳戶提交中狀態及重複點擊防護（2026-12-09）
+
+登入／註冊送出後，提交按鈕原本只會 disabled，低速網絡或螢幕閱讀器使用者未必知道系統正在處理。今輪加入表單 `aria-busy="true"`、提交按鈕 `aria-disabled="true"`，並在處理期間顯示雙語的「Signing in…／登入中…」或「Creating account…／建立帳戶中…」。原有 disabled 防止重複提交，Firebase 認證及資料私隱邊界沒有改變。
+
+帳戶 JavaScript cache-busting 更新至 `20261209-account6`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
