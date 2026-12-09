@@ -1057,6 +1057,12 @@ function showView(name) {
     window.speechSynthesis?.cancel();
     $$('.view').forEach((view) => view.classList.toggle('visible', view.id === `${name}-view`));
     $$('[data-nav]').forEach((button) => button.classList.toggle('active', button.dataset.nav === name));
+    const activeView = $$('.view').find((view) => view.classList.contains('visible'));
+    const activeHeading = activeView?.querySelector('h1, h2');
+    if (activeHeading) {
+      activeHeading.tabIndex = -1;
+      activeHeading.focus({ preventScroll: true });
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
