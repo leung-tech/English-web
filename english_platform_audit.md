@@ -72,3 +72,9 @@ Firebase 登入／註冊失敗後，帳戶頁會保留已輸入的電郵；註�
 管理員帳戶概覽原本會先讀取所有基本帳戶，再為每個帳戶逐一讀取 usage 文件，形成 N+1 網絡往返。今輪改為按帳戶 UID 每批最多 30 個，以 Firestore `documentId()`／`where ... in` 批量讀取 usage，再在瀏覽器組合相同的基本資料及客觀題用量欄位。管理員可見資料、權限邊界及學生端帳戶流程均沒有改變；帳戶數增加時可減少不必要的請求。
 
 帳戶 JavaScript cache-busting 更新至 `20261209-account11`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
+
+## 42. 管理員用量查詢兼容 fallback（2026-12-09）
+
+在批量 usage 查詢優化上加入保守兼容層：正常情況按 UID 批量讀取；若現有 Firebase 權限規則、舊設定或查詢能力拒絕該批量查詢，系統會退回原有逐帳戶讀取方式，而不會令管理員概覽整頁失效。批量成功時仍保留請求量優勢；fallback 只在例外情況使用。管理員資料範圍及學生端流程沒有改變。
+
+帳戶 JavaScript cache-busting 更新至 `20261209-account12`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。

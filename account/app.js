@@ -131,11 +131,19 @@ async function renderAdmin(adminUid) {
   try {
     const users = (await getDocs(collection(db, 'users'))).docs.map((snapshot) => ({ uid: snapshot.id, ...snapshot.data() }));
     const usageByUid = new Map();
-    for (let index = 0; index < users.length; index += 30) {
-      const ids = users.slice(index, index + 30).map((profile) => profile.uid);
-      if (!ids.length) continue;
-      const usageSnapshots = await getDocs(query(collection(db, 'usage'), where(documentId(), 'in', ids)));
-      usageSnapshots.forEach((snapshot) => usageByUid.set(snapshot.id, snapshot.data()));
+    try {
+      for (let index = 0; index < users.length; index += 30) {
+        const ids = users.slice(index, index + 30).map((profile) => profile.uid);
+        if (!ids.length) continue;
+        const usageSnapshots = await getDocs(query(collection(db, 'usage'), where(documentId(), 'in', ids)));
+        usageSnapshots.forEach((snapshot) => usageByUid.set(snapshot.id, snapshot.data()));
+      }
+    } catch {
+      const fallback = await Promise.all(users.map(async (profile) => {
+        const usage = await getDoc(doc(db, 'usage', profile.uid));
+        return [profile.uid, usage.exists() ? usage.data() : { attempts: 0, correct: 0 }];
+      }));
+      fallback.forEach(([uid, totals]) => usageByUid.set(uid, totals));
     }
     const rows = users.map((profile) => ({ ...profile, ...(usageByUid.get(profile.uid) || { attempts: 0, correct: 0 }) }));
     container.innerHTML = rows.length ? `<table class="admin-table"><thead><tr><th>Account</th><th>Type</th><th>Objective use</th><th>Status</th><th>Deletion</th></tr></thead><tbody>${rows.map((row) => `<tr><td><strong>${escape(row.displayName || '—')}</strong><br>${escape(row.email || '—')}</td><td>${escape(row.accountType || '—')}</td><td>${Number(row.attempts || 0)} attempts<br>${Number(row.correct || 0)} correct</td><td><span class="status ${escape(row.accountStatus || '')}">${escape(row.accountStatus || '—')}</span></td><td>${row.uid === adminUid || row.accountStatus !== 'active' ? '—' : `<button class="secondary" data-pause="${escape(row.uid)}" data-email="${escape(row.email || '')}">Request deletion</button>`}</td></tr>`).join('')}</tbody></table>` : '<p class="admin-empty">No Firebase account profiles yet. · 尚未有 Firebase 帳戶資料。</p>';
