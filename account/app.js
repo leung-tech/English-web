@@ -36,10 +36,10 @@ function renderAuth(mode = 'signIn', notice = '') {
       <div><p class="eyebrow">ACCOUNT ACCESS · 帳戶登入</p><h2 id="auth-title">${signIn ? 'Sign in · 登入' : 'Create account · 建立帳戶'}</h2><p class="help" id="auth-help">${signIn ? 'Use your registered email and password.' : 'Use a parent or student email that can receive account-recovery messages.'}</p></div>
       <form id="auth-form" class="stack" aria-labelledby="auth-title" aria-describedby="auth-help" novalidate>
         ${signIn ? '' : `<label class="field">Display name · 顯示名稱<input name="displayName" maxlength="60" required autocomplete="name"></label><label class="field">Account type · 帳戶類別<select name="accountType"><option value="student">Student · 學生</option><option value="parent">Parent · 家長</option></select></label>`}
-        <label class="field">Email · 電郵<input name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></label>
-        <label class="field">Password · 密碼<div class="password-wrap"><input id="account-password" name="password" type="password" minlength="6" required aria-describedby="password-help" autocomplete="${signIn ? 'current-password' : 'new-password'}"><button class="toggle-password" data-toggle-password type="button" aria-controls="account-password" aria-label="Show password · 顯示密碼" aria-pressed="false">Show · 顯示</button></div><span class="help" id="password-help">At least 6 characters · 最少 6 個字元</span></label>
+        <label class="field">Email · 電郵<input name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="next"></label>
+        <label class="field">Password · 密碼<div class="password-wrap"><input id="account-password" name="password" type="password" minlength="6" required aria-describedby="password-help" autocomplete="${signIn ? 'current-password' : 'new-password'}" enterkeyhint="go"><button class="toggle-password" data-toggle-password type="button" aria-controls="account-password" aria-label="Show password · 顯示密碼" aria-pressed="false">Show · 顯示</button></div><span class="help" id="password-help">At least 6 characters · 最少 6 個字元</span></label>
         ${signIn ? '' : `<label class="checkline"><input name="consent" type="checkbox" required><span>I understand that only checked objective practice results are stored. Writing and speaking drafts are not uploaded, stored or automatically marked. · 我明白只會儲存已核對的客觀練習結果；寫作及口語草稿不會上載、儲存或自動評核。</span></label>`}
-        <div class="actions"><button class="primary" type="submit">${signIn ? 'Sign in · 登入' : 'Create account · 建立帳戶'}</button><button class="secondary" id="change-mode" type="button">${signIn ? 'New here? Register · 註冊' : 'Already registered? Sign in · 登入'}</button></div>
+        <div class="actions"><button class="primary" type="submit">${signIn ? 'Sign in · 登入' : 'Create account · 建立帳戶'}</button><button class="secondary" id="change-mode" type="button">${signIn ? 'New here? Register · 註冊' : 'Already registered? Sign in · 登入'}</button></div><p id="auth-progress" class="help" role="status" aria-live="polite" aria-atomic="true"></p>
       </form>
     </section>`;
   document.querySelector('#change-mode').onclick = () => renderAuth(signIn ? 'register' : 'signIn');
@@ -74,6 +74,7 @@ function renderAuth(mode = 'signIn', notice = '') {
     event.currentTarget.setAttribute('aria-busy', 'true');
     button.disabled = true;
     button.setAttribute('aria-disabled', 'true');
+    event.currentTarget.querySelector('#auth-progress').textContent = signIn ? 'Signing in… · 正在登入…' : 'Creating account… · 正在建立帳戶…';
     button.textContent = signIn ? 'Signing in… · 登入中…' : 'Creating account… · 建立帳戶中…';
     try {
       if (signIn) await signInWithEmailAndPassword(auth, email, password);

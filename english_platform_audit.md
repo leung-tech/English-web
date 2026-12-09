@@ -48,3 +48,9 @@ S1–S3 寫作練習的草稿輸入框原本只有 placeholder，沒有正式的
 帳戶電郵欄位加入 `inputmode="email"`，令手機較容易顯示適合輸入電郵的鍵盤；同時加入 `autocapitalize="none"` 及 `spellcheck="false"`，避免電郵被自動大寫或拼字修正。欄位仍使用原有 HTML email validity、本機雙語驗證及 Firebase Email/Password 認證，沒有改變帳戶資料邊界。
 
 帳戶 JavaScript cache-busting 更新至 `20261209-account7`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
+
+## 38. 帳戶即時處理提示及手機 Enter 鍵優化（2026-12-09）
+
+為補充提交期間的 `aria-busy` 狀態，帳戶表單加入獨立的 `role="status"`、雙語 `aria-live="polite"` 進度訊息；登入／註冊開始時會顯示「Signing in…／正在登入…」或「Creating account…／正在建立帳戶…」，讓螢幕閱讀器能更可靠地得知操作正在處理。電郵欄位使用 `enterkeyhint="next"`，密碼欄位使用 `enterkeyhint="go"`，改善手機鍵盤的下一步／提交提示。
+
+帳戶 JavaScript cache-busting 更新至 `20261209-account8`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
