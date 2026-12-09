@@ -15,8 +15,11 @@ const message = (text, type = '') => `<p class="notice ${type}">${text}</p>`;
 const displayError = (error) => {
   const code = String(error?.code || '');
   if (code.includes('email-already-in-use')) return 'This email already has an account. Please sign in. · 此電郵已有帳戶，請登入。';
+  if (code.includes('invalid-email')) return 'Please enter a valid email address. · 請輸入有效的電郵地址。';
   if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'Email or password is incorrect. · 電郵或密碼不正確。';
   if (code.includes('weak-password')) return 'Use at least 6 characters for your password. · 密碼最少需要 6 個字元。';
+  if (code.includes('too-many-requests')) return 'Too many attempts. Please wait a moment and try again. · 嘗試次數太多，請稍候再試。';
+  if (code.includes('network-request-failed')) return 'Network connection failed. Check your connection and try again. · 網絡連線失敗，請檢查網絡後再試。';
   if (code.includes('permission-denied')) return 'This action is not permitted for this account. · 此帳戶未獲准進行這項操作。';
   return 'The account action could not be completed. Please try again. · 無法完成帳戶操作，請稍後再試。';
 };
