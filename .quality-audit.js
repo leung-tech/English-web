@@ -94,9 +94,10 @@ expect((ctx.window.WRITING_MODEL_SUPPORT?.['p6-pre-s1-calm-start']?.patterns || 
 
 models.forEach((model) => {
   const quiz = ctx.window.WRITING_ERROR_QUIZZES?.[model.id] || [];
+  const expectedOptionCount = ['p4-green-day', 'p4-wallet'].includes(model.id) ? 4 : 3;
   expect(quiz.length === 4, `${model.id}: error-correction quiz should contain four questions`);
   quiz.forEach((item, index) => {
-    expect(Array.isArray(item.options) && item.options.length === 3, `${model.id}: quiz ${index + 1} should contain three answer options`);
+    expect(Array.isArray(item.options) && item.options.length === expectedOptionCount, `${model.id}: quiz ${index + 1} should contain ${expectedOptionCount} answer options`);
     expect(Number.isInteger(item.answer) && item.answer >= 0 && item.answer < item.options.length, `${model.id}: quiz ${index + 1} has an invalid answer index`);
   });
 });

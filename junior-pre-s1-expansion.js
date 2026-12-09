@@ -24,7 +24,7 @@
     ['The small cat is sleeping under the table.', 'What is the cat doing?', ['Sleeping', 'Running', 'Eating', 'Reading'], 'The cat is sleeping under the table.', '小貓正在做甚麼？', '小貓正在桌子下睡覺。'],
     ['It is time for music. Please take out your drum.', 'What lesson is it time for?', ['Music', 'Maths', 'Art', 'PE'], 'The speaker says it is time for music.', '現在是甚麼課堂時間？', '說話者說現在是音樂課時間。'],
     ['Ben wears his raincoat because it is wet outside.', 'Why does Ben wear a raincoat?', ['It is wet outside.', 'He is going to sleep.', 'He has a new ball.', 'It is very hot.'], 'Ben wears a raincoat because it is wet outside.', 'Ben 為甚麼穿雨衣？', '因為外面很濕／下雨。'],
-    ['The bus is coming. Hold my hand and wait behind the line.', 'What should the child do?', ['Hold a hand and wait behind the line.', 'Run into the road.', 'Sit on the bus roof.', 'Drop a bag.'], 'The child should hold a hand and wait behind the line.', '小朋友應怎樣做？', '應牽著手並在黃線後等候。']
+    ['The bus is coming. Hold my hand and wait behind the line.', 'What should the child do?', ['Hold my hand and wait behind the line.', 'Run into the road.', 'Sit on the bus roof.', 'Drop a bag.'], 'The child should hold a hand and wait behind the line.', '小朋友應怎樣做？', '應牽著手並在黃線後等候。']
   ]);
 
   // P2: common consonant blends, vowel teams, syllables and short daily-life listening exchanges.

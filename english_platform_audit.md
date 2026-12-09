@@ -138,3 +138,13 @@
 S1–S3 重新核對 990 個 identifiable IDs，S1 有 332 題、S2 有 361 題、S3 有 297 題，difficulty coverage 為 100%。複核範圍包括 grammar、vocabulary、reading、cloze、listening、writing、speaking、dialogue、grammar games、reading reasoning、句式重組及課程對齊內容。
 
 S4–S6 重新核對 45 個 modules 及 165 個 unique IDs。每級的 Grammar 10、Reading 15、Writing 2、Paper 2 4、Paper 3 8、Listening 6、Oral 10 均通過；Foundation、Intermediate、Advanced difficulty distribution 各 18 題，eligible items 的 difficulty coverage 為 100%。本次複核沒有發現需修正的內容，因此沒有改動題庫答案或解析。
+
+## 11. 語意複核修正（2026-12-09 追加）
+
+本輪逐題語意複核後已直接修正確定問題。P1 的 Rainy Walk 已改成不依賴不存在圖片的文字描述，P1 listening 的人稱答案已改為自然的 “Hold my hand”。P2 作文 self-check 現在明確檢查 time word、routine sentence、now sentence 及兩個 place words。P5 的 present perfect 題已改為 `Our group has already prepared`，並同步修正答案索引、解析及提示；面試 script、雨天安全單張的 final reminder 要求亦已對齊。
+
+S1–S3 的比較級、最高級、口語月份背景及寫作資料均已修正。`s1-ecv-g08` 現在有明確比較基準；`s2-ec-g16` 明確說明只比較兩個中心；S3 四個指定寫作 model 已補足至 prompt 的字數要求。P4 drink explanation 改為不假定說話者性別，P4 Green Day 及 Lost Wallet 的三題 error-correction quiz 已各補至四個選項，維持每題單一最佳答案。
+
+S4–S6 已修正 formal writing 的不自然措辭及範文字數；S5 limitation 題清楚表達並非每個年級都有代表。S6 的 `albeit` 題已改為自然的 `although` 結構，兩篇指定寫作 model 已達 380–450 及 380–420 字要求。S6 listening 資料現在由題目生成器保存 `audioScript`／`audioTitle`，`senior.js` 可顯示逐字稿及 browser speech replay。S6 Oral 的指定 model 已補足至約 150–185 字，以支援 105–120 秒示範。
+
+本輪完成後重新通過：完整 `./ci-test.sh`、S1–S3／S4–S6 題庫審計、difficulty coverage、scoring contract、JavaScript syntax、`git diff --check` 及 P1–S6 browser smoke test。寫作／口語仍只在瀏覽器本機作自我檢查，不上載、不儲存及不自動評分。
