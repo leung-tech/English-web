@@ -58,7 +58,19 @@ function renderAuth(mode = 'signIn', notice = '') {
     const email = String(form.get('email') || '').trim();
     const password = String(form.get('password') || '');
     const button = event.currentTarget.querySelector('[type="submit"]');
-    if (!signIn && !form.get('consent')) { renderAuth('register', message('Please tick the account notice before creating an account. · 建立帳戶前請先勾選帳戶提示。', 'error')); return; }
+    const emailInput = event.currentTarget.querySelector('input[name="email"]');
+    const displayNameInput = event.currentTarget.querySelector('input[name="displayName"]');
+    const showLocalError = (text, field) => {
+      event.currentTarget.parentElement.querySelectorAll('.notice.error').forEach((notice) => notice.remove());
+      event.currentTarget.insertAdjacentHTML('beforebegin', message(text, 'error'));
+      field?.focus();
+    };
+    if (!email) { showLocalError('Please enter your email address. · 請輸入電郵地址。', emailInput); return; }
+    if (!emailInput.checkValidity()) { showLocalError('Please enter a valid email address. · 請輸入有效的電郵地址。', emailInput); return; }
+    if (!password) { showLocalError('Please enter your password. · 請輸入密碼。', passwordInput); return; }
+    if (!signIn && password.length < 6) { showLocalError('Use at least 6 characters for your password. · 密碼最少需要 6 個字元。', passwordInput); return; }
+    if (!signIn && !String(form.get('displayName') || '').trim()) { showLocalError('Please enter a display name. · 請輸入顯示名稱。', displayNameInput); return; }
+    if (!signIn && !form.get('consent')) { showLocalError('Please tick the account notice before creating an account. · 建立帳戶前請先勾選帳戶提示。', event.currentTarget.querySelector('input[name="consent"]')); return; }
     button.disabled = true;
     try {
       if (signIn) await signInWithEmailAndPassword(auth, email, password);

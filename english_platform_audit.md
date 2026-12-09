@@ -24,3 +24,9 @@ S1–S3 寫作練習的草稿輸入框原本只有 placeholder，沒有正式的
 帳戶頁面的密碼輸入框今輪加入固定欄位 ID，並以 `aria-describedby` 關聯「最少 6 個字元」提示；顯示／隱藏密碼按鈕加入 `aria-controls` 和會隨狀態更新的雙語 `aria-label`。這讓鍵盤及屏幕閱讀器使用者可以知道按鈕控制哪個欄位，以及目前會執行顯示還是隱藏操作。
 
 修訂沒有改動 Firebase Email/Password 認證、密碼長度規則、帳戶資料範圍或管理員權限。帳戶 JavaScript cache-busting 更新至 `20261209-account3`；深度 CDP 審計的 Desktop、iPad、iPhone 14 及 iPhone 17 CSS viewport、P1–S6 入口和管理員界線均通過，完整 CI 亦以 exit code 0 通過。
+
+## 34. 帳戶表單本機驗證優化（2026-12-09）
+
+帳戶表單原本使用 `novalidate`，空白或格式錯誤資料會先送到 Firebase。今輪加入瀏覽器端雙語檢查，會在發出認證請求前檢查電郵格式、密碼是否為空、註冊密碼是否至少 6 個字元、顯示名稱及同意勾選；錯誤訊息會留在同一頁並把焦點移到相關欄位。Firebase Email/Password 認證、密碼規則、帳戶資料範圍及管理員權限沒有改變。
+
+帳戶 JavaScript cache-busting 更新至 `20261209-account4`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習；沒有建立真實測試帳戶或提交學生內容。
