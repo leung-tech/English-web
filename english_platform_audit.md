@@ -66,3 +66,9 @@ S1–S3 寫作練習的草稿輸入框原本只有 placeholder，沒有正式的
 Firebase 登入／註冊失敗後，帳戶頁會保留已輸入的電郵；註冊失敗時亦保留顯示名稱及帳戶類別，避免使用者重新輸入非敏感資料。密碼不會被寫回或保存，頁面會清空密碼欄並把焦點放回密碼欄，方便即時修正並降低敏感資料殘留風險。
 
 帳戶 JavaScript cache-busting 更新至 `20261209-account10`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。
+
+## 41. 管理員用量概覽批量讀取優化（2026-12-09）
+
+管理員帳戶概覽原本會先讀取所有基本帳戶，再為每個帳戶逐一讀取 usage 文件，形成 N+1 網絡往返。今輪改為按帳戶 UID 每批最多 30 個，以 Firestore `documentId()`／`where ... in` 批量讀取 usage，再在瀏覽器組合相同的基本資料及客觀題用量欄位。管理員可見資料、權限邊界及學生端帳戶流程均沒有改變；帳戶數增加時可減少不必要的請求。
+
+帳戶 JavaScript cache-busting 更新至 `20261209-account11`。完整 CI 以 exit code 0 通過，涵蓋 JavaScript syntax、題庫 quality、difficulty coverage、計分合約、瀏覽器煙霧測試及 S4–S6 限時練習。

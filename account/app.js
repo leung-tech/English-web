@@ -1,7 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateProfile } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getAuth } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { collection, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { collection, doc, documentId, getDoc, getDocs, getFirestore, query, serverTimestamp, setDoc, where, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const root = document.querySelector('#app');
 const consentVersion = '2026-08-27';
@@ -130,7 +130,14 @@ async function renderAdmin(adminUid) {
   const container = document.querySelector('#admin-content');
   try {
     const users = (await getDocs(collection(db, 'users'))).docs.map((snapshot) => ({ uid: snapshot.id, ...snapshot.data() }));
-    const rows = await Promise.all(users.map(async (profile) => { const usage = await getDoc(doc(db, 'usage', profile.uid)); const totals = usage.exists() ? usage.data() : { attempts: 0, correct: 0 }; return { ...profile, ...totals }; }));
+    const usageByUid = new Map();
+    for (let index = 0; index < users.length; index += 30) {
+      const ids = users.slice(index, index + 30).map((profile) => profile.uid);
+      if (!ids.length) continue;
+      const usageSnapshots = await getDocs(query(collection(db, 'usage'), where(documentId(), 'in', ids)));
+      usageSnapshots.forEach((snapshot) => usageByUid.set(snapshot.id, snapshot.data()));
+    }
+    const rows = users.map((profile) => ({ ...profile, ...(usageByUid.get(profile.uid) || { attempts: 0, correct: 0 }) }));
     container.innerHTML = rows.length ? `<table class="admin-table"><thead><tr><th>Account</th><th>Type</th><th>Objective use</th><th>Status</th><th>Deletion</th></tr></thead><tbody>${rows.map((row) => `<tr><td><strong>${escape(row.displayName || '—')}</strong><br>${escape(row.email || '—')}</td><td>${escape(row.accountType || '—')}</td><td>${Number(row.attempts || 0)} attempts<br>${Number(row.correct || 0)} correct</td><td><span class="status ${escape(row.accountStatus || '')}">${escape(row.accountStatus || '—')}</span></td><td>${row.uid === adminUid || row.accountStatus !== 'active' ? '—' : `<button class="secondary" data-pause="${escape(row.uid)}" data-email="${escape(row.email || '')}">Request deletion</button>`}</td></tr>`).join('')}</tbody></table>` : '<p class="admin-empty">No Firebase account profiles yet. · 尚未有 Firebase 帳戶資料。</p>';
     container.querySelectorAll('[data-pause]').forEach((button) => { button.onclick = async () => { const email = button.dataset.email || ''; if (prompt(`Type this email to request deletion: ${email}`) !== email) return; button.disabled = true; try { const uid = button.dataset.pause; const batch = writeBatch(db); batch.set(doc(db, 'deletionRequests', uid), { requestedBy: adminUid, targetUid: uid, targetEmail: email, confirmedAt: serverTimestamp(), status: 'pending' }); batch.update(doc(db, 'users', uid), { accountStatus: 'pendingDeletion' }); await batch.commit(); await renderAdmin(adminUid); } catch (error) { container.insertAdjacentHTML('beforebegin', message(displayError(error), 'error')); button.disabled = false; } }; });
   } catch (error) { container.innerHTML = message(displayError(error), 'error'); }
