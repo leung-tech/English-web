@@ -74,3 +74,9 @@ S4–S6 頁面的頂部 `nav` 原本沒有 `aria-label`，屏幕閱讀器未能�
 帳戶頁按鈕原本設定為最少 42px 高，低於本網站手機互動採用的 44px 觸控基準。今輪已提升至 44px，登入、註冊、顯示／隱藏密碼、保存年級及帳戶管理按鈕均沿用同一尺寸。S4–S6 頁原本沒有手機瀏覽器 `theme-color`，已補上深藍色主題色，令流動裝置瀏覽器外框與高中頁視覺一致。
 
 帳戶樣式表已加入 cache-busting 版本。手機／metadata contract、JavaScript syntax、quality audit、Gemini workspace isolation audit、完整 `./ci-test.sh` 及 Git whitespace 檢查全部通過。`deep-audit-cdp.js` 亦通過 desktop、iPad、iPhone 14 及 iPhone 17 CSS viewport。
+
+## 24. 帳戶頁手機 metadata 一致性（2026-12-09）
+
+帳戶頁是四個公開入口中唯一沒有 `theme-color` 及 `description` 的頁面。今輪已加入深藍色 `theme-color`，令手機瀏覽器外框與帳戶介面一致；同時加入雙語描述，並保留 `robots=noindex`，不改變帳戶頁的私人入口定位。
+
+公開頁面 metadata contract、帳戶 syntax、quality audit、Gemini workspace isolation audit、完整 `./ci-test.sh` 及 Git whitespace 檢查全部通過。公開部署狀態維持成功，沒有建立帳戶或提交真實密碼。
