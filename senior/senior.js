@@ -90,7 +90,7 @@
   function renderSkillNav() {
     $('#skill-nav').innerHTML = skills.map((item) => `<button class="skill-button ${item.id === state.skill ? 'active' : ''}" data-skill="${item.id}">${escape(item.label)}<span>${escape(item.zh)}</span></button>`).join('');
   }
-  function renderProgress() { $('#progress-summary').textContent = 'Account-only'; }
+  function renderProgress() { $('#progress-summary').textContent = 'Browser + account'; }
   function renderPathway() {
     const item = stage();
     const note = $('#pathway-note');

@@ -19,3 +19,9 @@
 帳戶頁及 S4–S6 高中頁包含大量繁體中文導引、提示和按鈕文字，但原本的 HTML 文件語言標記為英文。今輪已將兩頁改為 `lang="zh-Hant"`，讓屏幕閱讀器以繁體中文作主要發音語言；頁面視覺、路由、Firebase 帳戶流程及練習互動不變。
 
 本輪 JavaScript syntax、HTML language metadata、Git whitespace 及完整 `./ci-test.sh` 均通過。CI 再次確認 P1–S6 題庫、990 個 S1–S3 題目、45 個 S4–S6 模組／165 個唯一題目、difficulty coverage、計分合約及 browser smoke 全部通過。`deep-audit-cdp.js` 在 desktop、iPad、iPhone 14 及 iPhone 17 CSS viewport 亦全部通過，沒有建立帳戶或提交真實密碼。
+
+## 18. S1–S6 本機資料說明及實際行為一致性複核（2026-12-09）
+
+程式檢查發現 S1–S3 及 S4–S6 頁面的原有提示寫成「只保存登入帳戶，不保留本機進度或草稿」，但實際程式會把練習進度、草稿、Paper 2 自我檢查及 Paper 3 筆記保存在瀏覽器。今輪已修正文案及進度標籤，清楚說明瀏覽器本機保存；登入後核對的客觀題結果可同步至私人帳戶。清除本機進度及草稿按鈕維持可用。
+
+本輪 privacy-copy contract、JavaScript syntax、Git whitespace 及完整 `./ci-test.sh` 均通過。`deep-audit-cdp.js` 在 desktop、iPad、iPhone 14 及 iPhone 17 CSS viewport 亦通過 P1–P6、S1–S3、S4–S6 入口及管理員介面隔離測試。沒有建立帳戶或提交真實密碼。
