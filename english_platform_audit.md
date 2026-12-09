@@ -148,3 +148,12 @@ S1–S3 的比較級、最高級、口語月份背景及寫作資料均已修正
 S4–S6 已修正 formal writing 的不自然措辭及範文字數；S5 limitation 題清楚表達並非每個年級都有代表。S6 的 `albeit` 題已改為自然的 `although` 結構，兩篇指定寫作 model 已達 380–450 及 380–420 字要求。S6 listening 資料現在由題目生成器保存 `audioScript`／`audioTitle`，`senior.js` 可顯示逐字稿及 browser speech replay。S6 Oral 的指定 model 已補足至約 150–185 字，以支援 105–120 秒示範。
 
 本輪完成後重新通過：完整 `./ci-test.sh`、S1–S3／S4–S6 題庫審計、difficulty coverage、scoring contract、JavaScript syntax、`git diff --check` 及 P1–S6 browser smoke test。寫作／口語仍只在瀏覽器本機作自我檢查，不上載、不儲存及不自動評分。
+
+
+## 12. S1–S3 進階互動公開複核（2026-12-09）
+
+本輪在公開 GitHub Pages 以 Chromium headless 的 402×874 CSS viewport（模擬手機尺寸，並非實體 iPhone）逐一測試 S1 Extend、S2 Consolidate 及 S3 Ready 的進階互動模組。覆蓋 S1/S2/S3 Phrase/Vocabulary Game、Interaction/Critical Dialogue、Reading Reasoning 三題作答、feedback、session progress/session result、題型 finder 篩選結果及水平溢出檢查。
+
+測試初次核對對話答案後發現一個正式程式問題：`renderDialogue()` 在重繪 checked feedback 時引用未傳入的 `module` 變數，導致 `ReferenceError: module is not defined`，所以對話 feedback 不會顯示。已將 `renderDialogue(item, module)` 與既有 `renderItem(item, module)` 呼叫鏈對齊，並重新通過完整 CI 及語法檢查。
+
+修正後公開測試結果：9 個指定模組全部通過；三個遊戲 feedback、三個對話 feedback、三個 reading reasoning 的三題作答及進度畫面均通過。S1、S2、S3 所有測試頁均沒有水平溢出。修改已推送至 `origin/main`，commit `fe1e47a`（含 `Co-authored-by: Manus <dev-agent@manus.ai>`），公開 GitHub Pages 已確認載入修正版。
